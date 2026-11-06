@@ -798,7 +798,7 @@
     border: 1px solid var(--line);
   }
 
-  .trab:nth-child(4n + 1),
+  .trab:first-child,
   .trab:nth-child(even):last-child {
     grid-column: 1 / -1;
   }
@@ -818,7 +818,7 @@
     overflow: hidden;
   }
 
-  .trab:nth-child(4n + 1) .trab__midia {
+  .trab:first-child .trab__midia {
     aspect-ratio: 16 / 9;
   }
 

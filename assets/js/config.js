@@ -81,6 +81,7 @@ const SERVICO_INDECISO = {
 /* Trabalhos (portfólio) ------------------------------------
    Só projetos reais. "destaque" é opcional: use apenas números comprovados.
    midia.tipo: "img" ou "video" · link: abre o site em vez da mídia
+   (sem link, mas com instagram: o card abre o post no Instagram)
    msg: mensagem do botão "Quero um projeto assim" (WhatsApp)
    instagram: link do post/Reels no Instagram (vazio = o botão "Ver no Instagram" não aparece)
               ex.: "https://www.instagram.com/reel/XXXXXXXXX/" */
@@ -124,6 +125,24 @@ const TRABALHOS = [
     desc: "Imagens aéreas captadas e editadas pela One Tech. Tem coisa que só se entende de cima.",
     entregas: ["Captação aérea", "Edição"],
     midia: { tipo: "video", src: "assets/video/drone.mp4", poster: "assets/img/drone-capa", w: 540, h: 960 },
+  },
+  {
+    titulo: "Supernet no Parque BM",
+    msg: "Oi! Vi o vídeo da Supernet no Parque BM no site e quero um vídeo assim para a minha empresa.",
+    instagram: "https://www.instagram.com/p/DdMKTbRhl-M/",
+    categoria: "Vídeo institucional",
+    desc: "Vídeo em parceria com a Supernet mostrando na prática a estrutura de internet levada ao Parque BM Bezerra Marinho.",
+    entregas: ["Imagens aéreas", "Captação", "Edição"],
+    midia: { tipo: "img", src: "assets/img/supernet-bm", w: 540, h: 960, pos: "center 40%" },
+  },
+  {
+    titulo: "Três Irmãs Supermercado",
+    msg: "Oi! Vi o Reels do Três Irmãs no site e quero um vídeo assim para divulgar a minha empresa.",
+    instagram: "https://www.instagram.com/reel/DdB9q0-xiNJ/",
+    categoria: "Reels",
+    desc: "Reels de divulgação da vaquejada no Parque Bezerra Marinho, com imagens aéreas do parque e as ofertas do supermercado.",
+    entregas: ["Imagens aéreas", "Edição", "Reels"],
+    midia: { tipo: "img", src: "assets/img/tres-irmas", w: 540, h: 960, pos: "center 45%" },
   },
 ];
 

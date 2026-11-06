@@ -36,9 +36,11 @@
            width="${t.midia.w}" height="${t.midia.h}" aria-hidden="true"></video>`
       : picture({ src: t.midia.src, alt: `${t.titulo}: ${t.categoria}`, w: t.midia.w, h: t.midia.h, pos: t.midia.pos });
 
-    const acao = t.link
-      ? `<a class="trab__abrir" href="${urlSegura(t.link)}" target="_blank" rel="noopener" data-cursor="ver" data-cursor-txt="SITE"
-           aria-label="Abrir o site de ${esc(t.titulo)} em nova aba"></a>`
+    // card inteiro clicável: site do projeto > post no Instagram > tela cheia
+    const destino = t.link || t.instagram;
+    const acao = destino
+      ? `<a class="trab__abrir" href="${urlSegura(destino)}" target="_blank" rel="noopener" data-cursor="ver" data-cursor-txt="${t.link ? "SITE" : "INSTA"}"
+           aria-label="${t.link ? "Abrir o site de" : "Ver no Instagram:"} ${esc(t.titulo)} (abre em nova aba)"></a>`
       : `<button class="trab__abrir" type="button" data-cursor="ver" data-lightbox="${t.midia.tipo}"
            data-src="${urlSegura(ehVideo ? t.midia.src : t.midia.src + ".jpg")}" data-leg="${esc(t.titulo)} · ${esc(t.categoria)}"
            aria-label="Ver ${esc(t.titulo)} em tela cheia"></button>`;
@@ -51,7 +53,7 @@
     <article class="trab${ehVideo ? " trab--video" : ""} rv${i % 2 ? " d1" : ""}">
       <div class="trab__midia revela">${midia}</div>
       <div class="trab__topo mono"><span>P/${pad2(i + 1)}</span></div>
-      <span class="trab__acao" aria-hidden="true">${t.link ? ICONES.seta : ehVideo ? ICONES.play : ICONES.expandir}</span>
+      <span class="trab__acao" aria-hidden="true">${destino ? ICONES.seta : ehVideo ? ICONES.play : ICONES.expandir}</span>
       <div class="trab__info">
         <div>
           <p class="trab__cat mono">${esc(t.categoria)}</p>
