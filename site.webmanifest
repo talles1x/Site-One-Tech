@@ -1,0 +1,13 @@
+{
+  "name": "One Tech Films",
+  "short_name": "One Tech",
+  "description": "Produtora audiovisual e agência criativa.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "assets/img/avatar.jpg", "sizes": "320x320", "type": "image/jpeg" }
+  ]
+}

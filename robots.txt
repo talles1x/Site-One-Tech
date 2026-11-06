@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://talles1x.github.io/Site-One-Tech/sitemap.xml
