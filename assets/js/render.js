@@ -1,0 +1,133 @@
+/* =========================================================
+   One Tech Films · RENDER
+   Monta o conteúdo dinâmico a partir do config.js
+   e configura os links de contato.
+   ========================================================= */
+
+(() => {
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  /* ---------- Serviços ---------- */
+  $("#lista-servicos").innerHTML = SERVICOS.map(
+    (s, i) => `
+    <li class="serv rv${i % 2 ? " d1" : ""}">
+      <a class="serv__link" data-wpp="${esc(s.msg)}" data-cursor="link">
+        <span class="serv__n mono">(${pad2(i + 1)})</span>
+        <div>
+          <h3 class="serv__titulo">${esc(s.titulo)}</h3>
+          <p class="serv__desc">${esc(s.desc)}</p>
+        </div>
+        <ul class="tags" aria-label="Entregas">${s.tags.map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>
+        <span class="serv__seta" aria-hidden="true">${ICONES.seta}</span>
+      </a>
+    </li>`,
+  ).join("");
+
+  /* ---------- Faixa animada (marquee) ---------- */
+  const palavras = ["Filmagem", "Reels", "Fotografia", "Drone", "Design", "Identidade visual", "Gestão de mídia", "Estratégia"];
+  const bloco = palavras.map((p) => `<span class="faixa__item">${p}<i class="dot"></i></span>`).join("");
+  $("#faixa").innerHTML = bloco + bloco;
+
+  /* ---------- Trabalhos ---------- */
+  $("#lista-trabalhos").innerHTML = TRABALHOS.map((t, i) => {
+    const ehVideo = t.midia.tipo === "video";
+    const midia = ehVideo
+      ? `<video src="${t.midia.src}" poster="${t.midia.poster}.webp" muted loop playsinline preload="none"
+           width="${t.midia.w}" height="${t.midia.h}" aria-hidden="true"></video>`
+      : picture({ src: t.midia.src, alt: `${t.titulo}: ${t.categoria}`, w: t.midia.w, h: t.midia.h, pos: t.midia.pos });
+
+    const acao = t.link
+      ? `<a class="trab__abrir" href="${t.link}" target="_blank" rel="noopener" data-cursor="ver" data-cursor-txt="SITE"
+           aria-label="Abrir o site de ${esc(t.titulo)} em nova aba"></a>`
+      : `<button class="trab__abrir" type="button" data-cursor="ver" data-lightbox="${t.midia.tipo}"
+           data-src="${ehVideo ? t.midia.src : t.midia.src + ".jpg"}" data-leg="${esc(t.titulo)} · ${esc(t.categoria)}"
+           aria-label="Ver ${esc(t.titulo)} em tela cheia"></button>`;
+
+    const destaque = t.destaque
+      ? `<p class="trab__destaque"><b>${esc(t.destaque.num)}</b><span>${esc(t.destaque.txt)}</span></p>`
+      : "";
+
+    return `
+    <article class="trab${ehVideo ? " trab--video" : ""} rv${i % 2 ? " d1" : ""}">
+      <div class="trab__midia revela">${midia}</div>
+      <div class="trab__topo mono"><span>P/${pad2(i + 1)}</span></div>
+      <span class="trab__acao" aria-hidden="true">${t.link ? ICONES.seta : ehVideo ? ICONES.play : ICONES.expandir}</span>
+      <div class="trab__info">
+        <div>
+          <p class="trab__cat mono">${esc(t.categoria)}</p>
+          <h3 class="trab__titulo">${esc(t.titulo)}</h3>
+          <p class="trab__desc">${esc(t.desc)}</p>
+          <ul class="tags" aria-label="Entregas">${t.entregas.map((e) => `<li class="tag">${esc(e)}</li>`).join("")}</ul>
+          ${t.msg ? `<a class="trab__cta" data-wpp="${esc(t.msg)}" data-cursor="link">Quero um projeto assim <span aria-hidden="true">↗</span></a>` : ""}
+        </div>
+        ${destaque}
+      </div>
+      ${acao}
+    </article>`;
+  }).join("");
+
+  /* ---------- História (opcional) ---------- */
+  if (CONFIG.historia.length) {
+    const h = $("#historia");
+    h.innerHTML = `<h3>Como tudo começou<span class="red">.</span></h3>` +
+      CONFIG.historia.map((p) => `<p>${esc(p)}</p>`).join("");
+    h.hidden = false;
+  }
+
+  /* ---------- Galeria (opcional) ---------- */
+  if (GALERIA.length) {
+    $("#filme").innerHTML = GALERIA.map(
+      (g, i) => `
+      <figure class="quadro">
+        <button type="button" data-cursor="ver" data-lightbox="img" data-src="${g.src}.jpg" data-leg="${esc(g.alt)}"
+          aria-label="Ampliar: ${esc(g.alt)}">${picture({ src: g.src, alt: g.alt, w: g.w, h: g.h })}</button>
+        <figcaption class="mono"><span>${pad2(i + 1)}A</span><span>${esc(g.alt)}</span></figcaption>
+      </figure>`,
+    ).join("");
+    $("#galeria").hidden = false;
+  }
+
+  /* ---------- Depoimentos (opcional) ---------- */
+  if (DEPOIMENTOS.length) {
+    $("#lista-depoimentos").innerHTML = DEPOIMENTOS.map(
+      (d, i) => `
+      <figure class="depo rv${i ? " d" + Math.min(i, 3) : ""}">
+        <div><div class="depo__aspas" aria-hidden="true">“</div><blockquote>${esc(d.texto)}</blockquote></div>
+        <figcaption>
+          <span class="depo__av">${d.foto ? `<img src="${d.foto}" alt="" width="46" height="46" loading="lazy">` : esc(d.nome.trim()[0])}</span>
+          <span><b>${esc(d.nome)}</b><span>${esc(d.empresa)}</span></span>
+        </figcaption>
+      </figure>`,
+    ).join("");
+    $("#depoimentos").hidden = false;
+  }
+
+  /* ---------- Chips do formulário ---------- */
+  // value = índice em OPCOES_FORM (usado pelo main.js para a dica e a frase de cada serviço)
+  $("#chips-servicos").innerHTML = OPCOES_FORM.map(
+    (s, i) =>
+      `<label class="chip"><input type="checkbox" name="servicos" value="${i}"><span>${esc(s.titulo)}</span></label>`,
+  ).join("");
+
+  /* ---------- Links de contato ---------- */
+  $$("[data-wpp]").forEach((a) => {
+    a.href = linkWhats(a.dataset.wpp);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  $$("[data-ig]").forEach((a) => {
+    a.href = `https://instagram.com/${CONFIG.instagram}`;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  if (CONFIG.email) {
+    $$("[data-email]").forEach((a) => (a.href = `mailto:${CONFIG.email}`));
+  } else {
+    $$(".so-com-email").forEach((el) => el.remove());
+  }
+
+  if (CONFIG.cidade) $("#cidade").textContent = ` · ${CONFIG.cidade}`;
+  $("#ano").textContent = new Date().getFullYear();
+})();
