@@ -4,7 +4,9 @@ Site da One Tech Films, produtora audiovisual e agência criativa. Feito para o 
 
 HTML, CSS e JavaScript puros: **sem build e sem dependências**.
 
-🔗 **No ar:** https://talles1x.github.io/Site-One-Tech/
+🔗 **No ar:** https://site-one-tech.vercel.app/
+
+Espelho no GitHub Pages: https://talles1x.github.io/Site-One-Tech/
 
 ## Rodar localmente
 
@@ -16,7 +18,9 @@ npx serve .            # ou: python -m http.server 8000
 
 ## Publicar
 
-O site é publicado pelo **GitHub Pages** a partir da branch `main`: qualquer `git push` na `main` atualiza o site em alguns minutos. Também funciona em qualquer hospedagem estática (Netlify, Vercel), sem configuração extra.
+O site é publicado pela **Vercel** em https://site-one-tech.vercel.app/, ligada a este repositório: qualquer `git push` na `main` gera um novo deploy automaticamente, em poucos segundos. Não há build: a Vercel serve os arquivos como estão.
+
+O GitHub Pages também publica a `main` em https://talles1x.github.io/Site-One-Tech/.
 
 ## Seções da página
 
@@ -101,7 +105,7 @@ O site é estático: não tem login, banco de dados nem servidor próprio, e o f
 
 **Ao adicionar scripts de terceiros** (Google Analytics, Meta Pixel etc.), inclua o domínio deles na CSP do `index.html`, senão o navegador bloqueia.
 
-**Limitação do GitHub Pages:** ele não permite configurar cabeçalhos HTTP, então proteções que só funcionam como cabeçalho (`X-Frame-Options`, `frame-ancestors`, HSTS próprio) ficam de fora. Se o site for para Netlify, Vercel ou Cloudflare, dá para adicioná-las em um arquivo `_headers`. Deixe também marcada a opção **Enforce HTTPS** em *Settings → Pages*.
+**Limitação do GitHub Pages:** ele não permite configurar cabeçalhos HTTP, então proteções que só funcionam como cabeçalho (`X-Frame-Options`, `frame-ancestors`, HSTS próprio) ficam de fora. Na Vercel, dá para adicioná-las como cabeçalhos em um arquivo `vercel.json`. Deixe também marcada a opção **Enforce HTTPS** em *Settings → Pages*.
 
 ## Pendências de conteúdo
 
