@@ -58,7 +58,14 @@
           <h3 class="trab__titulo">${esc(t.titulo)}</h3>
           <p class="trab__desc">${esc(t.desc)}</p>
           <ul class="tags" aria-label="Entregas">${t.entregas.map((e) => `<li class="tag">${esc(e)}</li>`).join("")}</ul>
-          ${t.msg ? `<a class="trab__cta" data-wpp="${esc(t.msg)}" data-cursor="link">Quero um projeto assim <span aria-hidden="true">↗</span></a>` : ""}
+          ${t.msg || t.instagram ? `<div class="trab__ctas">${
+            t.msg ? `<a class="trab__cta" data-wpp="${esc(t.msg)}" data-cursor="link">Quero um projeto assim <span aria-hidden="true">↗</span></a>` : ""
+          }${
+            t.instagram
+              ? `<a class="trab__cta trab__cta--ig" href="${urlSegura(t.instagram)}" target="_blank" rel="noopener" data-cursor="link"
+                   aria-label="Ver ${esc(t.titulo)} no Instagram (abre em nova aba)">Ver no Instagram <span aria-hidden="true">↗</span></a>`
+              : ""
+          }</div>` : ""}
         </div>
         ${destaque}
       </div>

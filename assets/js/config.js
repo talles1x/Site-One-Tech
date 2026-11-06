@@ -81,11 +81,14 @@ const SERVICO_INDECISO = {
 /* Trabalhos (portfólio) ------------------------------------
    Só projetos reais. "destaque" é opcional: use apenas números comprovados.
    midia.tipo: "img" ou "video" · link: abre o site em vez da mídia
-   msg: mensagem do botão "Quero um projeto assim" (WhatsApp) */
+   msg: mensagem do botão "Quero um projeto assim" (WhatsApp)
+   instagram: link do post/Reels no Instagram (vazio = o botão "Ver no Instagram" não aparece)
+              ex.: "https://www.instagram.com/reel/XXXXXXXXX/" */
 const TRABALHOS = [
   {
     titulo: "Baby Piscinas",
     msg: "Oi! Vi o projeto da Baby Piscinas no site e quero uma identidade visual e um site assim para a minha marca.",
+    instagram: "",
     categoria: "Site + identidade visual",
     desc: "Identidade visual e site institucional para empresa de proteção para piscinas.",
     entregas: ["Identidade visual", "Site"],
@@ -96,6 +99,7 @@ const TRABALHOS = [
   {
     titulo: "Prime Fit Academias",
     msg: "Oi! Vi o Reels da Prime Fit no site e quero conteúdo assim para a minha marca.",
+    instagram: "",
     categoria: "Reels",
     desc: "Reels para academia, do roteiro à edição final.",
     entregas: ["Roteiro", "Captação", "Edição"],
@@ -105,6 +109,7 @@ const TRABALHOS = [
   {
     titulo: "3ª Gincana Prime Fit",
     msg: "Oi! Vi a cobertura da Gincana Prime Fit no site e quero fotografia assim para o meu evento.",
+    instagram: "",
     categoria: "Fotografia esportiva",
     desc: "Cobertura fotográfica do evento, publicada como o carrossel “Fora do placar”: o que a gente viu além das provas.",
     entregas: ["Fotografia", "Tratamento", "Carrossel"],
@@ -114,6 +119,7 @@ const TRABALHOS = [
   {
     titulo: "Feito de cima",
     msg: "Oi! Vi as imagens de drone no site e quero imagens aéreas assim.",
+    instagram: "",
     categoria: "Drone",
     desc: "Imagens aéreas captadas e editadas pela One Tech. Tem coisa que só se entende de cima.",
     entregas: ["Captação aérea", "Edição"],

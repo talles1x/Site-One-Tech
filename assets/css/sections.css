@@ -653,6 +653,29 @@
   transform: translateY(-2px);
 }
 
+/* WhatsApp + Instagram lado a lado (quebram linha se faltar espaço) */
+.trab__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.trab__ctas .trab__cta {
+  margin-top: 0;
+}
+
+.trab__cta--ig {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(10, 10, 10, 0.35);
+}
+
+.trab__cta--ig:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--bg);
+}
+
 .trab__destaque {
   flex: none;
   max-width: 170px;
