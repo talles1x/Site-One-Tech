@@ -100,7 +100,7 @@ const TRABALHOS = [
   {
     titulo: "Prime Fit Academias",
     msg: "Oi! Vi o Reels da Prime Fit no site e quero conteúdo assim para a minha marca.",
-    instagram: "",
+    instagram: "https://www.instagram.com/reel/DexOjYJiHxK/",
     categoria: "Reels",
     desc: "Reels para academia, do roteiro à edição final.",
     entregas: ["Roteiro", "Captação", "Edição"],
