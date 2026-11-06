@@ -109,8 +109,7 @@ O site é estático: não tem login, banco de dados nem servidor próprio, e o f
 
 ## Pendências de conteúdo
 
-- [ ] Trocar o WhatsApp provisório (`CONFIG.whatsapp = "5583999999999"`) pelo número real.
 - [ ] Escrever a história da agência em `CONFIG.historia`.
 - [ ] Adicionar depoimentos reais e autorizados em `DEPOIMENTOS`.
-- [ ] Preencher `CONFIG.email` e `CONFIG.cidade`, se quiser exibi-los.
+- [ ] Preencher `CONFIG.cidade`, se quiser exibi-la.
 - [ ] Se usar domínio próprio, atualizar as URLs (ver **Domínio**).

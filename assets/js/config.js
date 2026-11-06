@@ -5,9 +5,9 @@
    ========================================================= */
 
 const CONFIG = {
-  whatsapp: "5583999999999", // 55 + DDD + número, só números
+  whatsapp: "558398766906", // 55 + DDD + número, só números
   instagram: "onetechfilms", // @ sem o arroba
-  email: "", // e-mail comercial (vazio = esconde)
+  email: "onetchfilms@gmail.com", // e-mail comercial (vazio = esconde)
   cidade: "", // ex.: "Campina Grande – PB" (vazio = não mostra)
 
   // "Como tudo começou": escreva a história real da agência (1 a 3 parágrafos).
