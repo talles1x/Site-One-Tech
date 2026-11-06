@@ -79,6 +79,8 @@ const SERVICO_INDECISO = {
 };
 
 /* Trabalhos (portfólio) ------------------------------------
+   Os 4 PRIMEIROS aparecem em destaque na grade; do 5º em diante, no carrossel
+   "Mais trabalhos" logo abaixo. Para adicionar um projeto, copie um bloco { ... }.
    Só projetos reais. "destaque" é opcional: use apenas números comprovados.
    midia.tipo: "img" ou "video" · link: abre o site em vez da mídia
    (sem link, mas com instagram: o card abre o post no Instagram)

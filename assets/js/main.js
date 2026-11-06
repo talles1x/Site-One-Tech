@@ -199,34 +199,60 @@
     });
   }
 
-  /* ---------- Galeria: arrastar com o mouse + setas ---------- */
+  /* ---------- Carrosséis (galeria e "mais trabalhos"): arrastar com o mouse + setas ---------- */
   let arrastou = false;
-  function iniciarGaleria() {
-    const filme = $("#filme");
-    if (!filme.children.length) return;
+  function carrossel(trilho, ant, prox) {
+    if (!trilho || !trilho.children.length) return;
     let ativo = false, x0 = 0, scroll0 = 0;
 
-    filme.addEventListener("pointerdown", (e) => {
+    trilho.addEventListener("pointerdown", (e) => {
       if (e.pointerType !== "mouse") return;
       ativo = true;
       arrastou = false;
       x0 = e.clientX;
-      scroll0 = filme.scrollLeft;
-      filme.classList.add("arrastando");
+      scroll0 = trilho.scrollLeft;
+      trilho.classList.add("arrastando");
     });
     addEventListener("pointermove", (e) => {
       if (!ativo) return;
       if (Math.abs(e.clientX - x0) > 6) arrastou = true;
-      filme.scrollLeft = scroll0 - (e.clientX - x0);
+      trilho.scrollLeft = scroll0 - (e.clientX - x0);
     });
     addEventListener("pointerup", () => {
       ativo = false;
-      filme.classList.remove("arrastando");
+      trilho.classList.remove("arrastando");
     });
+    // depois de arrastar, soltar o mouse não abre o link do card
+    trilho.addEventListener(
+      "click",
+      (e) => {
+        if (!arrastou || !e.target.closest("a")) return;
+        e.preventDefault();
+        arrastou = false;
+      },
+      true,
+    );
+    // imagens e links não "saem voando" ao arrastar
+    trilho.addEventListener("dragstart", (e) => e.preventDefault());
 
-    const passo = () => ($(".quadro", filme)?.offsetWidth || 300) + 16;
-    $("#galeria-prox").addEventListener("click", () => filme.scrollBy({ left: passo(), behavior: "smooth" }));
-    $("#galeria-ant").addEventListener("click", () => filme.scrollBy({ left: -passo(), behavior: "smooth" }));
+    const passo = () => (trilho.firstElementChild?.offsetWidth || 300) + 16;
+    prox.addEventListener("click", () => trilho.scrollBy({ left: passo(), behavior: "smooth" }));
+    ant.addEventListener("click", () => trilho.scrollBy({ left: -passo(), behavior: "smooth" }));
+
+    // setas apagadas no início e no fim
+    const atualizar = () => {
+      const max = trilho.scrollWidth - trilho.clientWidth - 2;
+      ant.disabled = trilho.scrollLeft <= 2;
+      prox.disabled = trilho.scrollLeft >= max;
+    };
+    trilho.addEventListener("scroll", porFrame(atualizar), { passive: true });
+    addEventListener("resize", porFrame(atualizar));
+    atualizar();
+  }
+
+  function iniciarCarrosseis() {
+    carrossel($("#filme"), $("#galeria-ant"), $("#galeria-prox"));
+    carrossel($("#lista-mais"), $("#mais-ant"), $("#mais-prox"));
   }
 
   /* ---------- Lightbox ---------- */
@@ -406,7 +432,7 @@
   iniciarLinkAtivo();
   iniciarRolagem();
   iniciarVideosCards();
-  iniciarGaleria();
+  iniciarCarrosseis();
   iniciarLightbox();
   iniciarFormulario();
   iniciarCursor();

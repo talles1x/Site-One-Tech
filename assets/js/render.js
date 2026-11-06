@@ -28,8 +28,9 @@
   const bloco = palavras.map((p) => `<span class="faixa__item">${p}<i class="dot"></i></span>`).join("");
   $("#faixa").innerHTML = bloco + bloco;
 
-  /* ---------- Trabalhos ---------- */
-  $("#lista-trabalhos").innerHTML = TRABALHOS.map((t, i) => {
+  /* ---------- Trabalhos: 4 na grade, o resto no carrossel ---------- */
+  const NA_GRADE = 4;
+  $("#lista-trabalhos").innerHTML = TRABALHOS.slice(0, NA_GRADE).map((t, i) => {
     const ehVideo = t.midia.tipo === "video";
     const midia = ehVideo
       ? `<video src="${urlSegura(t.midia.src)}" poster="${urlSegura(t.midia.poster + ".webp")}" muted loop playsinline preload="none"
@@ -74,6 +75,45 @@
       ${acao}
     </article>`;
   }).join("");
+
+  /* ---------- Mais trabalhos (carrossel) ---------- */
+  const mais = TRABALHOS.slice(NA_GRADE);
+  if (mais.length) {
+    $("#lista-mais").innerHTML = mais
+      .map((t) => {
+        const ehVideo = t.midia.tipo === "video";
+        // vídeo mostra o poster no card e toca no lightbox
+        const capa = picture({
+          src: ehVideo ? t.midia.poster : t.midia.src,
+          alt: `${t.titulo}: ${t.categoria}`,
+          w: t.midia.w,
+          h: t.midia.h,
+          pos: t.midia.pos,
+        });
+        const destino = t.link || t.instagram;
+        const selo = t.link ? "Site" : t.instagram ? "Instagram" : ehVideo ? "Play" : "Ver";
+        const info = `
+          <span class="reel__selo mono">${selo} <span aria-hidden="true">↗</span></span>
+          <span class="reel__info">
+            <span class="reel__cat mono">${esc(t.categoria)}</span>
+            <span class="reel__titulo">${esc(t.titulo)}</span>
+          </span>`;
+        const card = destino
+          ? `<a class="reel__card" href="${urlSegura(destino)}" target="_blank" rel="noopener" data-cursor="ver"
+               data-cursor-txt="${t.link ? "SITE" : "INSTA"}"
+               aria-label="${esc(t.titulo)}: ${t.link ? "abrir o site" : "ver no Instagram"} (nova aba)">${capa}${info}</a>`
+          : `<button class="reel__card" type="button" data-cursor="ver" data-lightbox="${t.midia.tipo}"
+               data-src="${urlSegura(ehVideo ? t.midia.src : t.midia.src + ".jpg")}"
+               data-leg="${esc(t.titulo)} · ${esc(t.categoria)}"
+               aria-label="Ver ${esc(t.titulo)} em tela cheia">${capa}${info}</button>`;
+        const cta = t.msg
+          ? `<a class="trab__cta" data-wpp="${esc(t.msg)}" data-cursor="link">Quero um projeto assim <span aria-hidden="true">↗</span></a>`
+          : "";
+        return `<li class="reel">${card}${cta}</li>`;
+      })
+      .join("");
+    $("#mais-trabalhos").hidden = false;
+  }
 
   /* ---------- História (opcional) ---------- */
   if (CONFIG.historia.length) {

@@ -26,7 +26,7 @@ O GitHub Pages também publica a `main` em https://talles1x.github.io/Site-One-T
 
 1. **Topo:** chamada principal, visor de câmera com vídeo e provas reais (views, frentes de serviço).
 2. **Serviços:** 6 frentes, cada uma abre o WhatsApp com mensagem própria.
-3. **Trabalhos:** projetos publicados, com botão "Quero um projeto assim".
+3. **Trabalhos:** os 4 primeiros projetos em destaque na grade e os demais no carrossel "Mais trabalhos", com botões "Quero um projeto assim" (WhatsApp) e "Ver no Instagram".
 4. **Sobre:** manifesto, quem somos, história (se preenchida) e diferenciais.
 5. **Galeria** e **Depoimentos:** aparecem só quando houver conteúdo real.
 6. **Processo:** etapas do roteiro à postagem.
@@ -70,7 +70,7 @@ Quase tudo fica em **`assets/js/config.js`**:
 | `CONFIG.historia` | parágrafos de "Como tudo começou" (vazio = não aparece) |
 | `SERVICOS` | título, descrição, entregas; `msg` (WhatsApp ao tocar no serviço), `dica` (aparece no formulário ao marcar o serviço) e `frase` (entra na mensagem gerada pelo formulário) |
 | `SERVICO_INDECISO` | a opção "Ainda não sei" do formulário, com `dica` e `frase` próprias |
-| `TRABALHOS` | portfólio; `msg` = mensagem do botão "Quero um projeto assim"; `destaque` só com números comprovados |
+| `TRABALHOS` | portfólio: os 4 primeiros vão para a grade e do 5º em diante para o carrossel; `msg` = mensagem do botão "Quero um projeto assim"; `instagram` = link do post (botão "Ver no Instagram"); `destaque` só com números comprovados |
 | `GALERIA` | fotos extras (vazia = seção oculta) |
 | `DEPOIMENTOS` | só depoimentos reais e autorizados (vazio = seção oculta) |
 

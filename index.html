@@ -210,9 +210,27 @@
                 class="mask"><span class="red">recentes.</span></span></h2>
           </div>
           <p class="cab__txt rv d1">Do site no ar ao Reels com milhares de visualizações. Toque em um projeto para ver
-            em tela cheia.</p>
+            de perto.</p>
         </header>
         <div class="trabalhos" id="lista-trabalhos"></div>
+
+        <!-- Carrossel "Mais trabalhos": do 5º projeto em diante (aparece só se houver) -->
+        <div class="mais" id="mais-trabalhos" hidden>
+          <div class="mais__cab">
+            <h3 class="mais__titulo">Mais trabalhos<span class="red">.</span></h3>
+            <div class="galeria__ctrl">
+              <button type="button" class="btn-redondo" id="mais-ant" aria-label="Trabalhos anteriores"><svg
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 6l-6 6 6 6" />
+                </svg></button>
+              <button type="button" class="btn-redondo" id="mais-prox" aria-label="Próximos trabalhos"><svg
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 6l6 6-6 6" />
+                </svg></button>
+            </div>
+          </div>
+          <ul class="filme mais__trilho" id="lista-mais" aria-label="Mais trabalhos"></ul>
+        </div>
 
         <aside class="faixa-cta rv" aria-label="Chamada para orçamento">
           <p><span class="dot pisca" aria-hidden="true"></span>Seu projeto pode ser o próximo.</p>
