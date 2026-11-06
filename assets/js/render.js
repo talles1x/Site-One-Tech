@@ -32,15 +32,15 @@
   $("#lista-trabalhos").innerHTML = TRABALHOS.map((t, i) => {
     const ehVideo = t.midia.tipo === "video";
     const midia = ehVideo
-      ? `<video src="${t.midia.src}" poster="${t.midia.poster}.webp" muted loop playsinline preload="none"
+      ? `<video src="${urlSegura(t.midia.src)}" poster="${urlSegura(t.midia.poster + ".webp")}" muted loop playsinline preload="none"
            width="${t.midia.w}" height="${t.midia.h}" aria-hidden="true"></video>`
       : picture({ src: t.midia.src, alt: `${t.titulo}: ${t.categoria}`, w: t.midia.w, h: t.midia.h, pos: t.midia.pos });
 
     const acao = t.link
-      ? `<a class="trab__abrir" href="${t.link}" target="_blank" rel="noopener" data-cursor="ver" data-cursor-txt="SITE"
+      ? `<a class="trab__abrir" href="${urlSegura(t.link)}" target="_blank" rel="noopener" data-cursor="ver" data-cursor-txt="SITE"
            aria-label="Abrir o site de ${esc(t.titulo)} em nova aba"></a>`
       : `<button class="trab__abrir" type="button" data-cursor="ver" data-lightbox="${t.midia.tipo}"
-           data-src="${ehVideo ? t.midia.src : t.midia.src + ".jpg"}" data-leg="${esc(t.titulo)} · ${esc(t.categoria)}"
+           data-src="${urlSegura(ehVideo ? t.midia.src : t.midia.src + ".jpg")}" data-leg="${esc(t.titulo)} · ${esc(t.categoria)}"
            aria-label="Ver ${esc(t.titulo)} em tela cheia"></button>`;
 
     const destaque = t.destaque
@@ -79,7 +79,7 @@
     $("#filme").innerHTML = GALERIA.map(
       (g, i) => `
       <figure class="quadro">
-        <button type="button" data-cursor="ver" data-lightbox="img" data-src="${g.src}.jpg" data-leg="${esc(g.alt)}"
+        <button type="button" data-cursor="ver" data-lightbox="img" data-src="${urlSegura(g.src + ".jpg")}" data-leg="${esc(g.alt)}"
           aria-label="Ampliar: ${esc(g.alt)}">${picture({ src: g.src, alt: g.alt, w: g.w, h: g.h })}</button>
         <figcaption class="mono"><span>${pad2(i + 1)}A</span><span>${esc(g.alt)}</span></figcaption>
       </figure>`,
@@ -94,7 +94,7 @@
       <figure class="depo rv${i ? " d" + Math.min(i, 3) : ""}">
         <div><div class="depo__aspas" aria-hidden="true">“</div><blockquote>${esc(d.texto)}</blockquote></div>
         <figcaption>
-          <span class="depo__av">${d.foto ? `<img src="${d.foto}" alt="" width="46" height="46" loading="lazy">` : esc(d.nome.trim()[0])}</span>
+          <span class="depo__av">${d.foto ? `<img src="${urlSegura(d.foto)}" alt="" width="46" height="46" loading="lazy">` : esc(d.nome.trim()[0])}</span>
           <span><b>${esc(d.nome)}</b><span>${esc(d.empresa)}</span></span>
         </figcaption>
       </figure>`,
@@ -117,13 +117,13 @@
   });
 
   $$("[data-ig]").forEach((a) => {
-    a.href = `https://instagram.com/${CONFIG.instagram}`;
+    a.href = `https://instagram.com/${encodeURIComponent(CONFIG.instagram)}`;
     a.target = "_blank";
     a.rel = "noopener";
   });
 
   if (CONFIG.email) {
-    $$("[data-email]").forEach((a) => (a.href = `mailto:${CONFIG.email}`));
+    $$("[data-email]").forEach((a) => (a.href = `mailto:${encodeURIComponent(CONFIG.email).replace("%40", "@")}`));
   } else {
     $$(".so-com-email").forEach((el) => el.remove());
   }

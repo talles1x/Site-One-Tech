@@ -15,14 +15,22 @@ const esc = (s = "") =>
 /** Opções do formulário: os serviços + "Ainda não sei". */
 const OPCOES_FORM = [...SERVICOS, SERVICO_INDECISO];
 
-const linkWhats = (msg) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+/** Só aceita links https ou caminhos do próprio site (bloqueia javascript:, data: etc.). */
+const urlSegura = (url = "") => {
+  const u = String(url).trim();
+  return /^https:\/\//i.test(u) || /^(?![a-z][a-z0-9+.-]*:)[\w./-]+$/i.test(u) ? esc(u) : "#";
+};
+
+/** Link do WhatsApp: o número passa só com dígitos e a mensagem vai codificada. */
+const linkWhats = (msg) =>
+  `https://wa.me/${String(CONFIG.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
 
 /** <picture> com WebP + JPG de fallback. `src` sem extensão. */
 const picture = ({ src, alt = "", w, h, pos = "center", lazy = true, cls = "" }) => `
   <picture>
-    <source srcset="${src}.webp" type="image/webp">
-    <img src="${src}.jpg" alt="${esc(alt)}" width="${w}" height="${h}" ${lazy ? 'loading="lazy"' : ""} decoding="async"
-      style="object-position:${pos}" class="${cls}">
+    <source srcset="${urlSegura(src + ".webp")}" type="image/webp">
+    <img src="${urlSegura(src + ".jpg")}" alt="${esc(alt)}" width="${w}" height="${h}" ${lazy ? 'loading="lazy"' : ""} decoding="async"
+      style="object-position:${esc(pos)}" class="${esc(cls)}">
   </picture>`;
 
 const ICONES = {

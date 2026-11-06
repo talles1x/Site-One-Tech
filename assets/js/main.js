@@ -141,7 +141,7 @@
     manifesto.innerHTML = manifesto.textContent
       .trim()
       .split(/\s+/)
-      .map((w) => `<span class="palavra${/criar|conectar/i.test(w) ? " destaque" : ""}">${w}</span>`)
+      .map((w) => `<span class="palavra${/criar|conectar/i.test(w) ? " destaque" : ""}">${esc(w)}</span>`)
       .join(" ");
     const palavras = $$(".palavra", manifesto);
 
@@ -227,10 +227,15 @@
       if (arrastou) return (arrastou = false);
       const { lightbox: tipo, src, leg } = el.dataset;
       origem = el;
-      conteudo.innerHTML =
-        (tipo === "video"
-          ? `<video src="${src}" autoplay loop playsinline controls></video>`
-          : `<img src="${src}" alt="${leg}">`) + `<p class="lightbox__leg mono">${leg}</p>`;
+      // monta com elementos (e não innerHTML) para nenhum texto virar código
+      const midia = document.createElement(tipo === "video" ? "video" : "img");
+      if (tipo === "video") Object.assign(midia, { autoplay: true, loop: true, playsInline: true, controls: true });
+      else midia.alt = leg;
+      midia.src = src;
+      const legenda = document.createElement("p");
+      legenda.className = "lightbox__leg mono";
+      legenda.textContent = leg;
+      conteudo.replaceChildren(midia, legenda);
       lb.hidden = false;
       body.classList.add("travado");
       requestAnimationFrame(() => lb.classList.add("on"));
