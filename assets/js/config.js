@@ -104,7 +104,7 @@ const TRABALHOS = [
     categoria: "Reels",
     desc: "Reels para academia, do roteiro à edição final.",
     entregas: ["Roteiro", "Captação", "Edição"],
-    destaque: { num: "10,8 mil", txt: "visualizações em um único Reels" },
+    destaque: { num: "13,9 mil", txt: "visualizações em um único Reels" },
     midia: { tipo: "img", src: "assets/img/primefit", w: 397, h: 734, pos: "center 30%" },
   },
   {
