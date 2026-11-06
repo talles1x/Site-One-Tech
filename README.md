@@ -43,6 +43,7 @@ Site-One-Tech/
     │   ├── components.css  # intro, nav, menu mobile, botões, formulário, lightbox, cursor
     │   └── sections.css    # cada seção na ordem da página, com o próprio responsivo
     ├── js/
+    │   ├── inicio.js       # roda antes da pintura: classe .js e intro 1x por sessão
     │   ├── config.js       # ✏️ CONTEÚDO EDITÁVEL: contatos, serviços, trabalhos, galeria, depoimentos
     │   ├── utils.js        # helpers ($, $$, esc, picture, ícones)
     │   ├── render.js       # monta o conteúdo a partir do config.js
@@ -51,7 +52,7 @@ Site-One-Tech/
     └── video/
 ```
 
-Os scripts usam `defer` e rodam nesta ordem: `config` → `utils` → `render` → `main`.
+O `inicio.js` roda primeiro, sem `defer`. Os demais usam `defer` e rodam nesta ordem: `config` → `utils` → `render` → `main`.
 
 ## Editar o conteúdo
 
@@ -84,7 +85,23 @@ URLs absolutas (canonical, Open Graph, sitemap, robots, dados estruturados) apon
 - Acessibilidade: navegação por teclado com foco visível, link "pular para o conteúdo", menu com Esc e `inert`, contraste AA e respeito a `prefers-reduced-motion`.
 - Performance: imagens WebP com dimensões, lazy loading, vídeo pausado fora da tela, intro só uma vez por sessão e nenhuma dependência externa além das fontes.
 - SEO: title e description, canonical, Open Graph 1200×630, dados estruturados (Organization), sitemap e robots.
+- Segurança: ver a seção abaixo.
 - Lighthouse (desktop): Performance 97 · Acessibilidade 96 · Boas práticas 100 · SEO 100.
+
+## Segurança
+
+O site é estático: não tem login, banco de dados nem servidor próprio, e o formulário não envia dados para lugar nenhum (só monta a mensagem e abre o WhatsApp). Mesmo assim, ele tem o básico:
+
+- **Content Security Policy** (`<meta>` no `index.html` e no `404.html`): o navegador só carrega scripts, imagens e vídeos do próprio site, e fontes do Google Fonts. Não há script inline (o de início fica em `assets/js/inicio.js`), então código injetado não roda.
+- **Nada de texto vira código:** todo conteúdo do `config.js` passa por `esc()` antes de entrar no HTML, e os links passam por `urlSegura()`, que só aceita `https://` ou caminhos do próprio site (bloqueia `javascript:` e `data:`).
+- **Links externos** abrem com `rel="noopener"`, e a janela do WhatsApp é aberta sem acesso à página de origem.
+- **Referrer Policy** `strict-origin-when-cross-origin`: sites externos só veem o domínio de onde o visitante veio, não a URL completa.
+- **Campos do formulário** com limite de tamanho e mensagem codificada na URL do WhatsApp.
+- **Sem segredos no repositório:** nenhuma chave ou senha. O número de WhatsApp e o @ do Instagram são públicos por natureza.
+
+**Ao adicionar scripts de terceiros** (Google Analytics, Meta Pixel etc.), inclua o domínio deles na CSP do `index.html`, senão o navegador bloqueia.
+
+**Limitação do GitHub Pages:** ele não permite configurar cabeçalhos HTTP, então proteções que só funcionam como cabeçalho (`X-Frame-Options`, `frame-ancestors`, HSTS próprio) ficam de fora. Se o site for para Netlify, Vercel ou Cloudflare, dá para adicioná-las em um arquivo `_headers`. Deixe também marcada a opção **Enforce HTTPS** em *Settings → Pages*.
 
 ## Pendências de conteúdo
 
