@@ -110,7 +110,7 @@ const TRABALHOS = [
   {
     titulo: "3ª Gincana Prime Fit",
     msg: "Oi! Vi a cobertura da Gincana Prime Fit no site e quero fotografia assim para o meu evento.",
-    instagram: "",
+    instagram: "https://www.instagram.com/p/DePaYS0EYD8/",
     categoria: "Fotografia esportiva",
     desc: "Cobertura fotográfica do evento, publicada como o carrossel “Fora do placar”: o que a gente viu além das provas.",
     entregas: ["Fotografia", "Tratamento", "Carrossel"],
