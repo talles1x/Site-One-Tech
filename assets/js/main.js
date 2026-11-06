@@ -109,12 +109,25 @@
       (entradas) =>
         entradas.forEach((e) => {
           if (!e.isIntersecting) return;
-          e.target.classList.add("on");
+          if (e.target.matches(".rv, .mask")) e.target.classList.add("on");
+          (alvos.get(e.target) || []).forEach((el) => el.classList.add("on"));
           io.unobserve(e.target);
         }),
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
-    $$(".rv, .mask, .revela").forEach((el) => io.observe(el));
+    $$(".rv, .mask").forEach((el) => io.observe(el));
+
+    // .revela começa 100% recortada (clip-path) e o Chrome não a considera visível.
+    // Por isso observamos o elemento pai e revelamos as imagens dentro dele.
+    const alvos = new Map();
+    $$(".revela").forEach((el) => {
+      const pai = el.parentElement;
+      if (!alvos.has(pai)) {
+        alvos.set(pai, []);
+        io.observe(pai);
+      }
+      alvos.get(pai).push(el);
+    });
   }
 
   /* ---------- Link ativo na navegação ---------- */
