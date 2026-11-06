@@ -1,132 +1,448 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Tech Films</title>
-<meta name="description" content="Filmagem, fotografia, drone e redes sociais. Pede seu orçamento no WhatsApp.">
-<meta property="og:title" content="One Tech Films">
-<meta property="og:description" content="Filmagem, fotografia, drone e redes sociais.">
-<meta property="og:image" content="midia/avatar.jpg">
-<meta name="theme-color" content="#0A0A0A">
-<link rel="icon" href="midia/avatar.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#0A0A0A;--card:#141414;--line:#262626;--txt:#fff;--sub:#9a9a9a;--red:#E10600}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .w{max-width:460px;margin:0 auto;padding:44px 18px 40px}
-  header{text-align:center}
-  .av{width:96px;height:96px;border-radius:50%;border:1px solid var(--line)}
-  h1{font-family:Anton,sans-serif;font-weight:400;font-size:30px;letter-spacing:.5px;margin-top:14px;text-transform:uppercase}
-  h1 span{color:var(--red)}
-  .bio{color:var(--sub);font-size:14px;line-height:1.5;margin-top:6px}
-  .rec{display:inline-flex;align-items:center;gap:6px;font:11px "Space Mono",monospace;color:var(--sub);letter-spacing:1.5px;margin-top:14px}
-  .rec i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pisca 1.4s infinite}
-  @keyframes pisca{50%{opacity:.25}}
-  .cta{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;font-weight:600;font-size:16px;border-radius:12px;padding:18px;margin-top:26px;transition:transform .15s}
-  .cta:active,.btn:active{transform:scale(.98)}
-  .cta svg{width:20px;height:20px}
-  .sec{font:11px "Space Mono",monospace;letter-spacing:2px;color:var(--sub);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
-  .sec:after{content:"";flex:1;height:1px;background:var(--line)}
-  .video{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:72vh;margin:0 auto}
-  .video video{width:100%;height:100%;object-fit:cover;display:block}
-  .som{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.25);color:#fff;font:11px "Space Mono",monospace;padding:7px 10px;border-radius:20px;cursor:pointer}
-  .leg{font-size:13px;color:var(--sub);margin-top:10px;text-align:center}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .tile{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--card)}
-  .tile img{width:100%;height:100%;object-fit:cover;display:block}
-  .tile .t{position:absolute;inset:auto 0 0 0;padding:28px 12px 11px;background:linear-gradient(transparent,rgba(0,0,0,.92) 70%);font-size:13px;font-weight:600;line-height:1.3}
-  .tile .t small{display:block;font:10px "Space Mono",monospace;color:#cfcfcf;letter-spacing:1px;margin-bottom:3px;font-weight:400}
-  .tile.big{grid-column:span 2;aspect-ratio:2/1}
-  .btn{display:block;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px;font-weight:500;font-size:15px;margin-bottom:10px;transition:transform .15s,border-color .15s}
-  .btn:hover{border-color:#444}
-  footer{text-align:center;margin-top:34px}
-  .soc{display:flex;justify-content:center;gap:22px}
-  .soc a{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
-  .soc svg{width:19px;height:19px;fill:#fff}
-  .ass{font:10px "Space Mono",monospace;color:#555;letter-spacing:1.5px;margin-top:22px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>One Tech Films · Produtora audiovisual e agência criativa</title>
+  <meta name="description"
+    content="Produtora audiovisual e agência criativa: filmagem, Reels, fotografia, drone, design e gestão de mídia para fortalecer sua marca. Peça seu orçamento pelo WhatsApp.">
+  <link rel="canonical" href="https://talles1x.github.io/Site-One-Tech/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="One Tech Films">
+  <meta property="og:title" content="One Tech Films · Imagens que fazem sua marca ser lembrada">
+  <meta property="og:description"
+    content="Filmagem, Reels, fotografia, drone, design e gestão de mídia. Tecnologia para criar. Criatividade para conectar.">
+  <meta property="og:url" content="https://talles1x.github.io/Site-One-Tech/">
+  <meta property="og:image" content="https://talles1x.github.io/Site-One-Tech/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="One Tech Films: produtora audiovisual">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Ícones -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/avatar.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="assets/img/avatar.jpg">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Fontes (só os pesos usados) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+
+  <!-- Recurso crítico do primeiro frame -->
+  <link rel="preload" as="image" href="assets/img/drone-capa.webp" type="image/webp">
+
+  <!-- Marca a página como "com JS" e decide se a intro roda (1x por sessão) -->
+  <script>
+    (function (d) {
+      d.classList.add("js");
+      try {
+        if (!sessionStorage.getItem("ot-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          d.classList.add("intro");
+          sessionStorage.setItem("ot-intro", "1");
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+
+  <!-- Scripts (defer = não bloqueiam a renderização; executam nesta ordem) -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/utils.js" defer></script>
+  <script src="assets/js/render.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+
+  <!-- Dados estruturados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "One Tech Films",
+    "url": "https://talles1x.github.io/Site-One-Tech/",
+    "logo": "https://talles1x.github.io/Site-One-Tech/assets/img/avatar.jpg",
+    "slogan": "Tecnologia para criar. Criatividade para conectar.",
+    "description": "Produtora audiovisual e agência criativa: filmagem, Reels, fotografia, drone, design e gestão de mídia.",
+    "sameAs": ["https://instagram.com/onetechfilms"],
+    "knowsAbout": ["Produção audiovisual", "Fotografia", "Imagens aéreas com drone", "Reels", "Identidade visual", "Gestão de redes sociais"]
+  }
+  </script>
 </head>
+
 <body>
-<div class="w">
-  <header>
-    <img class="av" src="midia/avatar.jpg" alt="One Tech Films">
-    <h1>One Tech Films<span>.</span></h1>
-    <p class="bio" id="bio">Filmagem, fotografia, drone e redes sociais.</p>
-    <div class="rec"><i></i>AGENDA ABERTA</div>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Intro (só na primeira visita da sessão) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__marca">
+      <span class="dot dot--lg pisca"></span>
+      <span class="loader__nome"><span>ONE TECH</span></span>
+      <span class="loader__films mono">FILMS</span>
+    </div>
+    <span class="loader__barra"></span>
+  </div>
+
+  <div class="grao" aria-hidden="true"></div>
+  <div class="progresso" id="progresso" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ponto" id="cursor-ponto" aria-hidden="true"></div>
+
+  <!-- ===================== NAVEGAÇÃO ===================== -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__linha">
+      <a href="#topo" class="logo" aria-label="One Tech Films (início)">
+        <span class="dot pisca" aria-hidden="true"></span>
+        <span class="logo__txt">ONE TECH <small>FILMS</small></span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a class="link-sub" href="#servicos">Serviços</a>
+        <a class="link-sub" href="#trabalhos">Trabalhos</a>
+        <a class="link-sub" href="#sobre">Sobre</a>
+        <a class="link-sub" href="#processo">Processo</a>
+        <a class="link-sub" href="#contato">Contato</a>
+      </nav>
+      <div class="nav__acoes">
+        <a class="btn btn--red btn--sm nav__cta" data-wpp="Oi! Vim pelo site e quero um orçamento.">
+          <span class="lbl"><span data-t="Orçamento">Orçamento</span></span>
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false"
+          aria-controls="menu-mobile"><i></i><i></i></button>
+      </div>
+    </div>
   </header>
 
-  <a class="cta" data-wpp="Oi! Vim pelo Instagram e quero um orçamento." target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>
-    Pedir orçamento no WhatsApp
+  <div class="gaveta" id="menu-mobile">
+    <nav class="gaveta__links" aria-label="Menu">
+      <a href="#servicos"><span class="mono">01</span>Serviços</a>
+      <a href="#trabalhos"><span class="mono">02</span>Trabalhos</a>
+      <a href="#sobre"><span class="mono">03</span>Sobre</a>
+      <a href="#processo"><span class="mono">04</span>Processo</a>
+      <a href="#contato"><span class="mono">05</span>Contato</a>
+    </nav>
+    <div class="gaveta__rodape">
+      <a class="btn btn--red btn--full" data-wpp="Oi! Vim pelo site e quero um orçamento.">Pedir orçamento no WhatsApp</a>
+      <p class="mono gaveta__ass">Tecnologia para criar. Criatividade para conectar.</p>
+    </div>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="topo" aria-labelledby="hero-titulo">
+      <div class="hero__fundo" aria-hidden="true"></div>
+
+      <div class="wrap hero__grid">
+        <div class="hero__texto">
+          <p class="kicker mono entra e1"><span class="dot pisca" aria-hidden="true"></span>Agenda aberta<span
+              id="cidade"></span></p>
+          <h1 class="hero__titulo" id="hero-titulo">
+            <span class="linha"><span>Imagens que</span></span>
+            <span class="linha"><span class="contorno">fazem sua marca</span></span>
+            <span class="linha"><span>ser lembrada<span class="red">.</span></span></span>
+          </h1>
+          <p class="hero__lead entra e2">Produtora audiovisual e agência criativa. Filmagem, fotografia, drone, design e
+            gestão de mídia trabalhando juntos para fortalecer a sua marca.</p>
+          <div class="hero__acoes entra e3">
+            <a class="btn btn--red" data-wpp="Oi! Vim pelo site e quero um orçamento.">
+              <svg class="ico-wpp" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z" />
+              </svg>
+              <span class="lbl"><span data-t="Pedir orçamento">Pedir orçamento</span></span>
+            </a>
+            <a class="btn btn--ghost" href="#trabalhos"><span class="lbl"><span data-t="Ver trabalhos">Ver
+                  trabalhos</span></span></a>
+          </div>
+          <ul class="hero__provas mono entra e4" aria-label="Destaques">
+            <li><b>10,8 mil</b> views em um Reels</li>
+            <li><b>6</b> frentes integradas</li>
+            <li><b>Do roteiro</b> à postagem</li>
+          </ul>
+        </div>
+
+        <figure class="visor entra e4">
+          <video id="video-hero" src="assets/video/drone.mp4" poster="assets/img/drone-capa.webp" autoplay muted loop
+            playsinline preload="metadata" aria-label="Imagens aéreas captadas com drone pela One Tech Films"></video>
+          <button class="visor__play" id="video-hero-btn" type="button" aria-label="Pausar vídeo"></button>
+          <figcaption class="visor__leg mono"><span class="dot pisca" aria-hidden="true"></span>REC <span
+              class="timecode">00:00:00</span><span class="visor__sep">·</span>Captação aérea One Tech</figcaption>
+        </figure>
+      </div>
+
+      <a href="#servicos" class="hero__desce mono" aria-label="Rolar até os serviços">Role<i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ===================== FAIXA ===================== -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilho" id="faixa"></div>
+    </div>
+
+    <!-- ===================== SERVIÇOS ===================== -->
+    <section class="secao" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="wrap">
+        <header class="cab">
+          <div>
+            <p class="rotulo mono rv"><b>01</b>O que fazemos</p>
+            <h2 class="h2" id="servicos-titulo"><span class="mask"><span>Soluções criativas,</span></span><span
+                class="mask"><span class="red">não peças soltas.</span></span></h2>
+          </div>
+          <p class="cab__txt rv d1">Cada serviço funciona sozinho, mas rende mais em conjunto: a mesma equipe pensa,
+            grava, cria e publica. Toque em um serviço para conversar com a gente.</p>
+        </header>
+        <ol class="servicos" id="lista-servicos"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== TRABALHOS ===================== -->
+    <section class="secao secao--sem-topo" id="trabalhos" aria-labelledby="trabalhos-titulo">
+      <div class="wrap">
+        <header class="cab">
+          <div>
+            <p class="rotulo mono rv"><b>02</b>Portfólio</p>
+            <h2 class="h2" id="trabalhos-titulo"><span class="mask"><span>Trabalhos</span></span><span
+                class="mask"><span class="red">recentes.</span></span></h2>
+          </div>
+          <p class="cab__txt rv d1">Do site no ar ao Reels com milhares de visualizações. Toque em um projeto para ver
+            em tela cheia.</p>
+        </header>
+        <div class="trabalhos" id="lista-trabalhos"></div>
+
+        <aside class="faixa-cta rv" aria-label="Chamada para orçamento">
+          <p><span class="dot pisca" aria-hidden="true"></span>Seu projeto pode ser o próximo.</p>
+          <a class="btn btn--light" data-wpp="Oi! Vi os trabalhos no site e quero conversar sobre um projeto.">
+            <span class="lbl"><span data-t="Conversar sobre meu projeto">Conversar sobre meu projeto</span></span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="wrap">
+        <p class="rotulo mono rv"><b>03</b>Sobre nós</p>
+        <h2 class="manifesto" id="sobre-titulo">Tecnologia para criar. Criatividade para conectar.</h2>
+
+        <div class="sobre">
+          <figure class="cartao-visor rv" aria-hidden="true">
+            <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+            <span class="cartao-visor__tl mono">4K · 30P</span>
+            <span class="cartao-visor__tr mono"><span class="dot pisca"></span>REC <span
+                class="timecode">00:00:00</span></span>
+            <span class="cartao-visor__mira"></span>
+            <div class="cartao-visor__marca">
+              <span class="dot dot--lg"></span>
+              <span class="cartao-visor__nome">ONE TECH</span>
+              <span class="mono cartao-visor__films">FILMS</span>
+            </div>
+            <span class="cartao-visor__bl mono">ISO 100 · F/2.8 · 1/50</span>
+            <span class="cartao-visor__br mono">▮▮▮▯</span>
+          </figure>
+
+          <div class="sobre__texto">
+            <h3 class="sobre__h3 rv">Quem somos<span class="red">.</span></h3>
+            <p class="rv d1">A <strong>One Tech Films</strong> é uma produtora audiovisual e agência criativa. Juntamos
+              câmera, drone, design e estratégia para que marcas sejam vistas e lembradas.</p>
+            <p class="rv d1">Não entregamos só um vídeo ou uma arte solta. Pensamos o conteúdo do começo ao fim, do
+              roteiro à postagem, para que cada peça trabalhe a favor da sua marca.</p>
+            <div id="historia" hidden></div>
+
+            <ul class="diferenciais" aria-label="Diferenciais">
+              <li class="rv d1"><span class="mono">01</span>
+                <div><b>Uma equipe, do início ao fim.</b> Quem planeja é quem grava, edita e publica.</div>
+              </li>
+              <li class="rv d2"><span class="mono">02</span>
+                <div><b>Estratégia antes da câmera.</b> Roteiro e objetivo definidos antes de gravar.</div>
+              </li>
+              <li class="rv d3"><span class="mono">03</span>
+                <div><b>Feito para o celular.</b> Formato, ritmo e edição pensados para o feed.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GALERIA (aparece se houver fotos no config) ===================== -->
+    <section class="secao galeria" id="galeria" aria-labelledby="galeria-titulo" hidden>
+      <div class="wrap">
+        <header class="cab">
+          <div>
+            <p class="rotulo mono rv">Galeria</p>
+            <h2 class="h2" id="galeria-titulo"><span class="mask"><span>Frames</span></span></h2>
+          </div>
+          <div class="galeria__ctrl rv d1">
+            <button type="button" class="btn-redondo" id="galeria-ant" aria-label="Fotos anteriores"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" />
+              </svg></button>
+            <button type="button" class="btn-redondo" id="galeria-prox" aria-label="Próximas fotos"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg></button>
+          </div>
+        </header>
+      </div>
+      <div class="filme" id="filme"></div>
+    </section>
+
+    <!-- ===================== PROCESSO ===================== -->
+    <section class="secao secao--sem-topo" id="processo" aria-labelledby="processo-titulo">
+      <div class="wrap">
+        <header class="cab">
+          <div>
+            <p class="rotulo mono rv"><b>04</b>Como trabalhamos</p>
+            <h2 class="h2" id="processo-titulo"><span class="mask"><span>Do roteiro</span></span><span
+                class="mask"><span>ao <span class="red">play.</span></span></span></h2>
+          </div>
+          <p class="cab__txt rv d1">Um processo simples e transparente, para você saber o que acontece em cada etapa.</p>
+        </header>
+        <ol class="passos">
+          <li class="passo rv"><span class="passo__tc mono">00:01</span><b class="passo__n" aria-hidden="true">01</b>
+            <h3>Conversa</h3>
+            <p>Entendemos seu negócio, seu público e o que você quer alcançar.</p>
+          </li>
+          <li class="passo rv d1"><span class="passo__tc mono">00:02</span><b class="passo__n" aria-hidden="true">02</b>
+            <h3>Roteiro</h3>
+            <p>Planejamos cenas, ângulos e mensagem antes de ligar a câmera.</p>
+          </li>
+          <li class="passo rv d2"><span class="passo__tc mono">00:03</span><b class="passo__n" aria-hidden="true">03</b>
+            <h3>Captação</h3>
+            <p>Filmagem, fotografia e drone, conforme o que o projeto pede.</p>
+          </li>
+          <li class="passo rv d3"><span class="passo__tc mono">00:04</span><b class="passo__n" aria-hidden="true">04</b>
+            <h3>Entrega</h3>
+            <p>Edição, cor e trilha, nos formatos certos para cada canal.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== DEPOIMENTOS (aparece se houver no config) ===================== -->
+    <section class="secao secao--sem-topo" id="depoimentos" aria-labelledby="depoimentos-titulo" hidden>
+      <div class="wrap">
+        <header class="cab">
+          <div>
+            <p class="rotulo mono rv">Depoimentos</p>
+            <h2 class="h2" id="depoimentos-titulo"><span class="mask"><span>Quem gravou</span></span><span
+                class="mask"><span>com a gente<span class="red">.</span></span></span></h2>
+          </div>
+        </header>
+        <div class="depoimentos" id="lista-depoimentos"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section class="contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="wrap contato__grid">
+        <div class="contato__chamada">
+          <p class="rotulo mono rv"><b>05</b>Contato</p>
+          <h2 class="h2 contato__h2" id="contato-titulo"><span class="mask"><span>Vamos</span></span><span
+              class="mask"><span>gravar<span class="red">?</span></span></span></h2>
+          <p class="contato__txt rv d1">Conte sua ideia em poucos passos. A mensagem já chega pronta no nosso WhatsApp
+            e a gente responde com uma proposta sob medida.</p>
+          <ul class="contato__canais mono rv d2">
+            <li><a data-wpp="Oi! Vim pelo site." class="link-sub">WhatsApp ↗</a></li>
+            <li><a data-ig class="link-sub">Instagram ↗</a></li>
+            <li class="so-com-email"><a data-email class="link-sub">E-mail ↗</a></li>
+          </ul>
+        </div>
+
+        <form class="form rv d1" id="form-contato" novalidate>
+          <div class="campo">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80"
+              aria-describedby="f-nome-erro">
+            <span class="campo__erro" id="f-nome-erro"></span>
+          </div>
+          <div class="campo">
+            <label for="f-empresa">Empresa ou @ <span>(opcional)</span></label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="80">
+          </div>
+          <fieldset class="campo campo--chips">
+            <legend>O que você precisa? <span>(pode marcar mais de um)</span></legend>
+            <div class="chips" id="chips-servicos"></div>
+            <ul class="dicas" id="dicas-servicos" aria-live="polite"></ul>
+          </fieldset>
+          <div class="campo">
+            <label for="f-msg">Conte um pouco da ideia <span>(opcional)</span></label>
+            <textarea id="f-msg" name="mensagem" rows="3" maxlength="600"></textarea>
+          </div>
+          <button class="btn btn--red btn--full" type="submit">
+            <span class="lbl"><span data-t="Enviar pelo WhatsApp">Enviar pelo WhatsApp</span></span>
+            <svg class="ico-seta" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="wrap rodape__grid">
+      <div>
+        <a href="#topo" class="logo" aria-label="One Tech Films (início)">
+          <span class="dot" aria-hidden="true"></span><span class="logo__txt">ONE TECH <small>FILMS</small></span>
+        </a>
+        <p class="rodape__ass">Tecnologia para criar.<br>Criatividade para conectar.</p>
+      </div>
+      <nav class="rodape__nav" aria-label="Rodapé">
+        <a class="link-sub" href="#servicos">Serviços</a>
+        <a class="link-sub" href="#trabalhos">Trabalhos</a>
+        <a class="link-sub" href="#sobre">Sobre</a>
+        <a class="link-sub" href="#contato">Contato</a>
+      </nav>
+      <div class="social">
+        <a data-ig aria-label="Instagram da One Tech Films"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1 0 1.3-.1 4-.1ZM12 2c-2.7 0-3.1 0-4.1.1C4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.7 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.2 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.7-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2Z" />
+          </svg></a>
+        <a data-wpp="Oi! Vim pelo site." aria-label="WhatsApp da One Tech Films"><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path
+              d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z" />
+          </svg></a>
+        <a data-email aria-label="E-mail da One Tech Films" class="so-com-email"><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M3 5h18v14H3V5Zm2 2v.3l7 4.7 7-4.7V7H5Zm14 2.7-7 4.6-7-4.6V17h14V9.7Z" />
+          </svg></a>
+      </div>
+    </div>
+    <div class="wrap rodape__base mono">
+      <span>© <span id="ano">2026</span> One Tech Films</span>
+      <a href="#topo" class="link-sub">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <a class="flutua" id="flutua" data-wpp="Oi! Vim pelo site e quero um orçamento." aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z" />
+    </svg>
   </a>
 
-  <div class="sec">FEITO DE CIMA</div>
-  <div class="video">
-    <video id="drone" src="midia/drone.mp4" poster="midia/drone-capa.jpg" autoplay muted loop playsinline preload="metadata"></video>
-    <button class="som" id="som" type="button">▶ PLAY</button>
+  <!-- Visualizador de mídia -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar mídia" hidden>
+    <button class="btn-redondo lightbox__fechar" id="lightbox-fechar" type="button" aria-label="Fechar"><svg
+        viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg></button>
+    <div class="lightbox__conteudo" id="lightbox-conteudo"></div>
   </div>
-  <p class="leg">Imagens aéreas com drone, captadas e editadas pela One Tech.</p>
-
-  <div class="sec">TRABALHOS</div>
-  <div class="grid">
-    <a class="tile big" href="https://babypiscinasbr.com.br" target="_blank" rel="noopener">
-      <img src="midia/baby-site.jpg" alt="Site da Baby Piscinas" style="object-position:top">
-      <div class="t"><small>SITE + IDENTIDADE VISUAL</small>Baby Piscinas · ver o site no ar</div>
-    </a>
-    <a class="tile" data-ig>
-      <img src="midia/gincana.jpg" alt="Fotografia esportiva na gincana">
-      <div class="t"><small>FOTOGRAFIA</small>Cobertura de evento esportivo</div>
-    </a>
-    <a class="tile" data-ig>
-      <img src="midia/primefit.jpg" alt="Reels produzido para academia">
-      <div class="t"><small>REELS</small>Roteiro, captação e edição</div>
-    </a>
-  </div>
-
-  <div class="sec">SERVIÇOS</div>
-  <a class="btn" data-wpp="Oi! Quero saber sobre filmagem e Reels.">Filmagem e Reels</a>
-  <a class="btn" data-wpp="Oi! Quero saber sobre fotografia.">Fotografia de eventos, esportes e marcas</a>
-  <a class="btn" data-wpp="Oi! Quero saber sobre imagens com drone.">Imagens aéreas com drone</a>
-  <a class="btn" data-wpp="Oi! Quero saber sobre gestão de redes sociais.">Gestão de redes sociais</a>
-  <a class="btn" data-wpp="Oi! Quero saber sobre identidade visual e site.">Identidade visual e sites</a>
-
-  <footer>
-    <div class="soc">
-      <a data-ig aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1 0 1.3-.1 4-.1ZM12 2c-2.7 0-3.1 0-4.1.1C4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.7 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.2 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.7-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2Z"/></svg></a>
-      <a data-wpp="Oi! Vim pelo link da bio." aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a>
-      <a id="mail" aria-label="E-mail"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5Zm2 2v.3l7 4.7 7-4.7V7H5Zm14 2.7-7 4.6-7-4.6V17h14V9.7Z"/></svg></a>
-    </div>
-    <p class="ass">TECNOLOGIA PARA CRIAR. CRIATIVIDADE PARA CONECTAR.</p>
-  </footer>
-</div>
-
-<script>
-  /* ====== EDITE AQUI ====== */
-  const WHATSAPP  = "5583999999999";      // 55 + DDD + número, só números
-  const INSTAGRAM = "onetechfilms";       // @ sem o arroba
-  const EMAIL     = "";                   // e-mail comercial (vazio = esconde o ícone)
-  const CIDADE    = "";                   // ex.: "Campina Grande – PB" (vazio = não mostra)
-  /* ======================== */
-
-  document.querySelectorAll("[data-wpp]").forEach(a => {
-    a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.wpp);
-    a.target = "_blank"; a.rel = "noopener";
-  });
-  document.querySelectorAll("[data-ig]").forEach(a => {
-    a.href = "https://instagram.com/" + INSTAGRAM; a.target = "_blank"; a.rel = "noopener";
-  });
-  const m = document.getElementById("mail"); if (EMAIL) m.href = "mailto:" + EMAIL; else m.remove();
-  if (CIDADE) document.getElementById("bio").textContent += " 📍 " + CIDADE;
-
-  const v = document.getElementById("drone"), b = document.getElementById("som");
-  const atual = () => b.textContent = v.paused ? "▶ PLAY" : "❚❚ PAUSE";
-  b.onclick = () => { v.paused ? v.play() : v.pause(); };
-  v.addEventListener("play", atual); v.addEventListener("pause", atual);
-  v.play().catch(() => {}); atual();
-</script>
 </body>
+
 </html>
