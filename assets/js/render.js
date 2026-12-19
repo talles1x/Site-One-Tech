@@ -127,8 +127,8 @@
   if (GALERIA.length) {
     $("#filme").innerHTML = GALERIA.map(
       (g, i) => `
-      <figure class="quadro">
-        <button type="button" data-cursor="ver" data-lightbox="img" data-src="${urlSegura(g.src + ".jpg")}" data-leg="${esc(g.alt)}"
+      <figure class="foto">
+        <button type="button" class="revela" data-cursor="ver" data-lightbox="img" data-src="${urlSegura(g.src + ".jpg")}" data-leg="${esc(g.alt)}"
           aria-label="Ampliar: ${esc(g.alt)}">${picture({ src: g.src, alt: g.alt, w: g.w, h: g.h })}</button>
         <figcaption class="mono"><span>${pad2(i + 1)}A</span><span>${esc(g.alt)}</span></figcaption>
       </figure>`,
@@ -153,13 +153,16 @@
 
   /* ---------- Marcas atendidas (opcional) ---------- */
   if (typeof CLIENTES !== "undefined" && CLIENTES.length) {
-    $("#lista-clientes").innerHTML = CLIENTES.map(
-      (c, i) => `<li class="cliente rv${i % 4 ? " d" + (i % 4) : ""}"><span class="mono">${pad2(i + 1)}</span>${
+    const marca = (c) => `<li class="cliente">${
         c.logo
-          ? `<img class="cliente__logo" src="${urlSegura(c.logo)}" alt="" width="64" height="64" loading="lazy">`
+          ? `<img class="cliente__logo" src="${urlSegura(c.logo)}" alt="" width="72" height="72" loading="lazy">`
           : `<span class="cliente__logo cliente__logo--txt" aria-hidden="true">${esc(c.nome.trim()[0])}</span>`
-      }${esc(c.nome)}</li>`,
-    ).join("");
+      }<span class="cliente__nome">${esc(c.nome)}</span><i aria-hidden="true">✦</i></li>`;
+    // repete até encher a faixa e duplica para o loop não ter emenda
+    let base = CLIENTES;
+    while (base.length < 8) base = base.concat(CLIENTES);
+    const metade = base.map(marca).join("");
+    $("#lista-clientes").innerHTML = metade + metade.replace(/<li class="cliente">/g, '<li class="cliente" aria-hidden="true">');
     $("#clientes").hidden = false;
   }
 

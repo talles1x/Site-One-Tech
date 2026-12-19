@@ -171,7 +171,14 @@ const TRABALHOS = [
    Fotos extras que NÃO estão nos trabalhos acima. Vazia = a seção não aparece.
    Ex.: { src: "assets/img/minha-foto", alt: "Descrição da foto", w: 1080, h: 1350 }
    (coloque o arquivo .jpg e, se quiser, a versão .webp com o mesmo nome) */
-const GALERIA = [];
+const GALERIA = [
+  { src: "assets/img/drone-capa", alt: "Imagem aérea com drone", w: 1280, h: 720 },
+  { src: "assets/img/supernet-natal", alt: "Sorteio de Natal · Supernet", w: 720, h: 1280 },
+  { src: "assets/img/gincana", alt: "Gincana · Supernet", w: 1080, h: 1350 },
+  { src: "assets/img/primefit", alt: "Prime Fit Academias", w: 1080, h: 1350 },
+  { src: "assets/img/supernet-bm", alt: "Supernet", w: 1080, h: 1350 },
+  { src: "assets/img/tres-irmas", alt: "Três Irmãs Supermercado", w: 1080, h: 1350 },
+];
 
 /* Depoimentos ----------------------------------------------
    Apenas depoimentos reais, com autorização do cliente. Vazio = a seção não aparece.

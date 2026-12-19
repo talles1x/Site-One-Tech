@@ -251,7 +251,6 @@
   }
 
   function iniciarCarrosseis() {
-    carrossel($("#filme"), $("#galeria-ant"), $("#galeria-prox"));
     carrossel($("#lista-mais"), $("#mais-ant"), $("#mais-prox"));
   }
 
@@ -424,6 +423,31 @@
   }
 
   /* ---------- Inicialização ---------- */
+  /* ---------- Mural: nome gigante descendo sobre as fotos ---------- */
+  function iniciarMural() {
+    const sec = $("#galeria"), nome = $("#mural-nome");
+    if (!sec || sec.hidden || !nome) return;
+    nome.innerHTML = [...nome.textContent].map((c) => `<span>${c === " " ? "&nbsp;" : c}</span>`).join("");
+    if (REDUZ_MOVIMENTO) return;
+    const letras = [...nome.children];
+    let pedido = false;
+    const passo = () => {
+      pedido = false;
+      const r = sec.getBoundingClientRect(), vh = innerHeight;
+      const a = Math.min(1, Math.max(0, (vh - r.top) / (vh * 1.15)));
+      letras.forEach((l, i) => {
+        const k = Math.min(1, Math.max(0, (a - i * 0.045) / 0.55));
+        const e = 1 - Math.pow(1 - k, 3);
+        l.style.transform = `translate3d(0, ${(1 - e) * -75}vh, 0)`;
+        l.style.opacity = Math.min(1, k * 1.6);
+      });
+    };
+    const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(passo); } };
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    passo();
+  }
+
   iniciarIntro();
   iniciarTimecode();
   iniciarVideoHero();
@@ -436,4 +460,5 @@
   iniciarLightbox();
   iniciarFormulario();
   iniciarCursor();
+  iniciarMural();
 })();
