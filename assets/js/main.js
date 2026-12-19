@@ -585,6 +585,36 @@
     passo();
   }
 
+  /* ---------- Showreel: a grade 3x3 se afasta e revela os trabalhos ---------- */
+  function iniciarShowreel() {
+    const tr = $("#showreel");
+    if (!tr) return;
+    const cena = $(".sreel__cena", tr), vid = $(".sreel__video", tr);
+    if (vid) {
+      new IntersectionObserver((es) => {
+        es[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause();
+      }, { threshold: 0.15 }).observe(tr);
+    }
+    if (REDUZ_MOVIMENTO) return;
+    let pedido = false;
+    const cl = (x) => Math.min(1, Math.max(0, x));
+    const passo = () => {
+      pedido = false;
+      const r = tr.getBoundingClientRect(), tela = innerHeight;
+      const curso = tr.offsetHeight - tela;
+      if (curso <= 0 || r.bottom < 0 || r.top > tela) return;
+      const p = cl(-r.top / curso);
+      const k = p < 0.12 ? 0 : cl((p - 0.12) / 0.7);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      cena.style.setProperty("--s", (1 - e * 0.66).toFixed(4));
+      cena.style.setProperty("--lado", cl((k - 0.08) / 0.5).toFixed(3));
+    };
+    const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(passo); } };
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    passo();
+  }
+
   iniciarQueima();
   iniciarIntro();
   iniciarTimecode();
@@ -601,4 +631,5 @@
   iniciarMural();
   iniciarContadores();
   iniciarRaiz();
+  iniciarShowreel();
 })();
