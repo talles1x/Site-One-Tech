@@ -154,7 +154,11 @@
   /* ---------- Marcas atendidas (opcional) ---------- */
   if (typeof CLIENTES !== "undefined" && CLIENTES.length) {
     $("#lista-clientes").innerHTML = CLIENTES.map(
-      (c, i) => `<li class="cliente rv${i % 4 ? " d" + (i % 4) : ""}"><span class="mono">${pad2(i + 1)}</span>${esc(c)}</li>`,
+      (c, i) => `<li class="cliente rv${i % 4 ? " d" + (i % 4) : ""}"><span class="mono">${pad2(i + 1)}</span>${
+        c.logo
+          ? `<img class="cliente__logo" src="${urlSegura(c.logo)}" alt="" width="64" height="64" loading="lazy">`
+          : `<span class="cliente__logo cliente__logo--txt" aria-hidden="true">${esc(c.nome.trim()[0])}</span>`
+      }${esc(c.nome)}</li>`,
     ).join("");
     $("#clientes").hidden = false;
   }

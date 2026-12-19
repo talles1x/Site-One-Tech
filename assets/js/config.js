@@ -100,6 +100,16 @@ const TRABALHOS = [
     link: "https://babypiscinasbr.com.br",
   },
   {
+    titulo: "Sorteio de Natal Supernet",
+    msg: "Oi! Vi a campanha de Natal da Supernet no site e quero um vídeo assim para a minha marca.",
+    instagram: "https://www.instagram.com/reel/DguozLPtDQm/",
+    categoria: "Reels · Campanha",
+    desc: "Reels da campanha de Natal com sorteio de duas TVs para clientes.",
+    entregas: ["Roteiro", "Captação", "Edição"],
+    destaque: { num: "687", txt: "comentários no post" },
+    midia: { tipo: "img", src: "assets/img/supernet-natal", w: 720, h: 1280, pos: "center 30%" },
+  },
+  {
     titulo: "Prime Fit Academias",
     msg: "Oi! Vi o Reels da Prime Fit no site e quero conteúdo assim para a minha marca.",
     instagram: "https://www.instagram.com/reel/DexOjYJiHxK/",
@@ -146,6 +156,15 @@ const TRABALHOS = [
     entregas: ["Imagens aéreas", "Edição", "Reels"],
     midia: { tipo: "img", src: "assets/img/tres-irmas", w: 540, h: 960, pos: "center 45%" },
   },
+  {
+    titulo: "Despedida do 9º ano",
+    msg: "Oi! Vi a cobertura da despedida do 9º ano no site e quero um vídeo assim para o meu evento.",
+    instagram: "https://www.instagram.com/reel/DhB8fFDKPpH/",
+    categoria: "Cobertura de evento",
+    desc: "Vídeo da confraternização de despedida da turma do 9º ano, com imagens aéreas e edição no clima da festa.",
+    entregas: ["Captação", "Drone", "Edição"],
+    midia: { tipo: "img", src: "assets/img/formatura-nono", w: 720, h: 1280, pos: "center 30%" },
+  },
 ];
 
 /* Galeria "Frames" -----------------------------------------
@@ -161,7 +180,13 @@ const DEPOIMENTOS = [];
 
 /* Marcas atendidas ----------------------------------------
    Só clientes reais. Vazio = a faixa não aparece. */
-const CLIENTES = ["Supernet", "Prime Fit Academias", "Baby Piscinas", "Três Irmãs Supermercado"];
+// logo: caminho da imagem (vazio = mostra só o nome)
+const CLIENTES = [
+  { nome: "Supernet", logo: "assets/img/logo-supernet.png" },
+  { nome: "Prime Fit Academias", logo: "" },
+  { nome: "Baby Piscinas", logo: "" },
+  { nome: "Três Irmãs Supermercado", logo: "assets/img/logo-tres-irmas.jpg" },
+];
 
 /* Perguntas frequentes -------------------------------------
    Revise as respostas para refletirem como a One Tech trabalha. Vazio = a seção não aparece. */
