@@ -106,7 +106,7 @@ const TRABALHOS = [
     categoria: "Reels · Campanha",
     desc: "Reels da campanha de Natal com sorteio de duas TVs para clientes.",
     entregas: ["Roteiro", "Captação", "Edição"],
-    destaque: { num: "687", txt: "comentários no post" },
+    destaque: { num: "47 mil", txt: "visualizações no Reels" },
     midia: { tipo: "img", src: "assets/img/supernet-natal", w: 720, h: 1280, pos: "center 30%" },
   },
   {
