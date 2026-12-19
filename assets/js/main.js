@@ -251,7 +251,6 @@
   }
 
   function iniciarCarrosseis() {
-    carrossel($("#lista-mais"), $("#mais-ant"), $("#mais-prox"));
   }
 
   /* ---------- Lightbox ---------- */
@@ -615,6 +614,29 @@
     passo();
   }
 
+  /* ---------- Caixa "Mais trabalhos" ---------- */
+  function iniciarGaveta() {
+    const g = $("#gaveta-mais"), abrir = $("#abrir-mais"), fechar = $("#fechar-mais");
+    if (!g || !abrir) return;
+    const sai = () => {
+      g.classList.remove("aberta");
+      body.classList.remove("travado");
+      setTimeout(() => { g.hidden = true; }, 350);
+      abrir.focus();
+    };
+    abrir.addEventListener("click", () => {
+      g.hidden = false;
+      body.classList.add("travado");
+      requestAnimationFrame(() => g.classList.add("aberta"));
+      fechar.focus();
+    });
+    fechar.addEventListener("click", sai);
+    g.addEventListener("click", (e) => { if (e.target === g) sai(); });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !g.hidden && $("#lightbox").hidden) sai();
+    });
+  }
+
   iniciarQueima();
   iniciarIntro();
   iniciarTimecode();
@@ -632,4 +654,5 @@
   iniciarContadores();
   iniciarRaiz();
   iniciarShowreel();
+  iniciarGaveta();
 })();

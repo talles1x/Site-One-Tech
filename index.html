@@ -145,9 +145,6 @@
         <div class="hero__texto">
           <p class="kicker mono entra e1"><span class="dot pisca" aria-hidden="true"></span>Agenda aberta<span
               id="cidade"></span></p>
-          <ul class="hero__tags mono entra e1" aria-label="Frentes">
-            <li>Audiovisual</li><li>Fotografia</li><li>Drone</li><li>Social</li><li>Web</li>
-          </ul>
           <h1 class="hero__titulo" id="hero-titulo">
             <span class="linha"><span>Imagens que</span></span>
             <span class="linha"><span class="contorno">fazem sua marca</span></span>
@@ -166,11 +163,6 @@
             <a class="btn btn--ghost" href="#trabalhos"><span class="lbl"><span data-t="Ver trabalhos">Ver
                   trabalhos</span></span></a>
           </div>
-          <ul class="hero__provas mono entra e4" aria-label="Destaques">
-            <li><b>47 mil</b> views em um Reels</li>
-            <li><b>6</b> frentes integradas</li>
-            <li><b>Do roteiro</b> à postagem</li>
-          </ul>
         </div>
 
         <figure class="visor entra e4">
@@ -228,30 +220,12 @@
         </header>
         <div class="trabalhos" id="lista-trabalhos"></div>
 
-        <!-- Carrossel "Mais trabalhos": do 5º projeto em diante (aparece só se houver) -->
-        <div class="mais" id="mais-trabalhos" hidden>
-          <div class="mais__cab">
-            <h3 class="mais__titulo">Mais trabalhos<span class="red">.</span></h3>
-            <div class="galeria__ctrl">
-              <button type="button" class="btn-redondo" id="mais-ant" aria-label="Trabalhos anteriores"><svg
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M15 6l-6 6 6 6" />
-                </svg></button>
-              <button type="button" class="btn-redondo" id="mais-prox" aria-label="Próximos trabalhos"><svg
-                  viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 6l6 6-6 6" />
-                </svg></button>
-            </div>
-          </div>
-          <ul class="filme mais__trilho" id="lista-mais" aria-label="Mais trabalhos"></ul>
+        <!-- "Mais trabalhos": do 5º projeto em diante, numa caixa que abre pelo botão -->
+        <div class="mais-btn rv" id="mais-trabalhos" hidden>
+          <button type="button" class="btn btn--ghost" id="abrir-mais" aria-haspopup="dialog" aria-controls="gaveta-mais">
+            <span class="lbl"><span data-t="Ver mais trabalhos">Ver mais trabalhos</span></span><span class="mais-btn__n mono" id="mais-n"></span>
+          </button>
         </div>
-
-        <aside class="faixa-cta rv" aria-label="Chamada para orçamento">
-          <p><span class="dot pisca" aria-hidden="true"></span>Seu projeto pode ser o próximo.</p>
-          <a class="btn btn--light" data-wpp="Oi! Vi os trabalhos no site e quero conversar sobre um projeto.">
-            <span class="lbl"><span data-t="Conversar sobre meu projeto">Conversar sobre meu projeto</span></span>
-          </a>
-        </aside>
 
         <!-- Marcas atendidas (lista em CLIENTES, no config.js) -->
         <div class="clientes" id="clientes" hidden>
@@ -509,6 +483,16 @@
   </a>
 
   <!-- Visualizador de mídia -->
+  <div class="cxmais" id="gaveta-mais" role="dialog" aria-modal="true" aria-labelledby="gaveta-titulo" hidden>
+    <div class="cxmais__caixa">
+      <div class="cxmais__cab">
+        <h2 class="cxmais__titulo" id="gaveta-titulo">Mais trabalhos<span class="red">.</span></h2>
+        <button type="button" class="btn-redondo" id="fechar-mais" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <ul class="cxmais__grade" id="lista-mais" aria-label="Mais trabalhos"></ul>
+    </div>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar mídia" hidden>
     <button class="btn-redondo lightbox__fechar" id="lightbox-fechar" type="button" aria-label="Fechar"><svg
         viewBox="0 0 24 24" aria-hidden="true">

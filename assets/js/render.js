@@ -112,6 +112,7 @@
         return `<li class="reel">${card}${cta}</li>`;
       })
       .join("");
+    $("#mais-n").textContent = pad2(mais.length);
     $("#mais-trabalhos").hidden = false;
   }
 

@@ -2281,3 +2281,82 @@
   .sreel { position: relative; }
   .sreel__cena { --s: 0.34; --lado: 1; }
 }
+
+/* =========================================================
+   BOTÃO + CAIXA "MAIS TRABALHOS"
+   ========================================================= */
+.mais-btn {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.mais-btn__n {
+  margin-left: 10px;
+  font-size: 11px;
+  color: var(--red);
+}
+
+.cxmais {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(8, 8, 8, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.cxmais.aberta {
+  opacity: 1;
+}
+
+.cxmais__caixa {
+  width: min(1240px, calc(100% - 32px));
+  margin: clamp(24px, 6vh, 64px) auto;
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg);
+  transform: translateY(30px) scale(0.98);
+  transition: transform 0.45s var(--ease);
+}
+
+.cxmais.aberta .cxmais__caixa {
+  transform: none;
+}
+
+.cxmais__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.cxmais__titulo {
+  font-family: var(--f-disp);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.cxmais__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 18px;
+}
+
+.cxmais__grade .reel {
+  width: auto;
+  min-width: 0;
+  flex: none;
+}
+
+.lightbox {
+  z-index: 300;
+}
