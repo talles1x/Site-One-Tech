@@ -472,6 +472,120 @@
     }), 2600);
   }
 
+  /* ---------- Abertura: a camada queima e revela o site (WebGL) ---------- */
+  function iniciarQueima() {
+    const cv = $("#queima");
+    if (!cv) return;
+    if (REDUZ_MOVIMENTO) { cv.remove(); return; }
+    const fim = () => cv.remove();
+    const gl = cv.getContext("webgl", { premultipliedAlpha: false, alpha: true });
+    const comeca = (fn) => {
+      const ld = $("#loader");
+      if (!html.classList.contains("intro") || !ld) return requestAnimationFrame(fn);
+      const mo = new MutationObserver(() => { if (ld.classList.contains("sai")) { mo.disconnect(); fn(); } });
+      mo.observe(ld, { attributes: true, attributeFilter: ["class"] });
+    };
+    if (!gl) {
+      comeca(() => { cv.classList.add("sem-webgl"); setTimeout(fim, 1200); });
+      return;
+    }
+    const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const fs = `precision mediump float;uniform vec2 r;uniform float t;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float fbm(vec2 p){float v=0.,a=.5;for(int k=0;k<5;k++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+      void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*3.2;
+        float v=fbm(q)*.75+(1.-uv.y)*.25;
+        float lim=t*1.45-.2;float d=v-lim;
+        if(d<0.)discard;
+        float borda=smoothstep(.09,0.,d);float brasa=smoothstep(.025,0.,d);
+        vec3 c=mix(vec3(.039),vec3(.88,.02,0.),borda);c=mix(c,vec3(1.,.72,.35),brasa);
+        gl_FragColor=vec4(c,1.);}`;
+    const sh = (tipo, src) => { const o = gl.createShader(tipo); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { comeca(() => { cv.classList.add("sem-webgl"); setTimeout(fim, 1200); }); return; }
+    gl.useProgram(pr);
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const lp = gl.getAttribLocation(pr, "p");
+    gl.enableVertexAttribArray(lp);
+    gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    const ur = gl.getUniformLocation(pr, "r"), ut = gl.getUniformLocation(pr, "t");
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(ur, cv.width, cv.height);
+    const desenha = (t) => { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(ut, t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    desenha(0);
+    cv.classList.add("webgl");
+    comeca(() => {
+      const t0 = performance.now(), dur = 1700;
+      const passo = (agora) => {
+        const k = Math.min(1, (agora - t0) / dur);
+        desenha(1 - Math.pow(1 - k, 2));
+        k < 1 ? requestAnimationFrame(passo) : fim();
+      };
+      requestAnimationFrame(passo);
+    });
+  }
+
+  /* ---------- Raiz: foto sai do zoom e ganha cor; frase em fatias ---------- */
+  function iniciarRaiz() {
+    const sec = $("#raiz");
+    if (!sec) return;
+    $$("[data-fatia]").forEach((el) => {
+      const dentro = el.innerHTML;
+      el.innerHTML = "";
+      el.classList.add("fatiado");
+      const base = document.createElement("span");
+      base.className = "base";
+      base.innerHTML = dentro;
+      el.appendChild(base);
+      const N = 40;
+      for (let i = 0; i < N; i++) {
+        const f = document.createElement("i");
+        f.setAttribute("aria-hidden", "true");
+        f.innerHTML = dentro;
+        const a = Math.max(0, (i * 100) / N - 0.6), z = Math.min(100, ((i + 1) * 100) / N + 0.6);
+        f.style.clipPath = `inset(${a.toFixed(3)}% 0 ${(100 - z).toFixed(3)}% 0)`;
+        f.style.setProperty("--i", i);
+        el.appendChild(f);
+      }
+      const io = new IntersectionObserver((es) => {
+        if (!es[0].isIntersecting) return;
+        el.classList.add("fatias-on");
+        setTimeout(() => el.classList.add("fatias-fim"), 1400);
+        io.disconnect();
+      }, { threshold: 0.4 });
+      io.observe(el);
+    });
+    if (REDUZ_MOVIMENTO) return;
+    const foto = $(".raiz__foto", sec), txt = $(".raiz__txt", sec);
+    let pedido = false;
+    const cl = (x) => Math.min(1, Math.max(0, x));
+    const passo = () => {
+      pedido = false;
+      const r = sec.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = cl((vh - r.top) / (vh + r.height));
+      const z = 1.28 - 0.28 * cl(p * 1.8);
+      foto.style.transform = `translate3d(0, ${((p - 0.5) * 120).toFixed(1)}px, 0) scale(${z.toFixed(4)})`;
+      sec.style.setProperty("--cor", cl((p - 0.25) / 0.3).toFixed(3));
+      sec.style.setProperty("--txt", cl((p - 0.4) / 0.15).toFixed(3));
+      txt.style.transform = `translate3d(0, calc(-50% + ${((0.5 - p) * 60).toFixed(1)}px), 0)`;
+    };
+    const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(passo); } };
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    passo();
+  }
+
+  iniciarQueima();
   iniciarIntro();
   iniciarTimecode();
   iniciarVideoHero();
@@ -486,4 +600,5 @@
   iniciarCursor();
   iniciarMural();
   iniciarContadores();
+  iniciarRaiz();
 })();
