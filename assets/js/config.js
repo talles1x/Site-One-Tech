@@ -183,8 +183,8 @@ const DEPOIMENTOS = [];
 // logo: caminho da imagem (vazio = mostra só o nome)
 const CLIENTES = [
   { nome: "Supernet", logo: "assets/img/logo-supernet.png" },
-  { nome: "Prime Fit Academias", logo: "" },
-  { nome: "Baby Piscinas", logo: "" },
+  { nome: "Prime Fit Academias", logo: "assets/img/logo-prime-fit.jpg" },
+  { nome: "Baby Piscinas", logo: "assets/img/logo-baby-piscinas.jpg" },
   { nome: "Três Irmãs Supermercado", logo: "assets/img/logo-tres-irmas.jpg" },
 ];
 
