@@ -17,7 +17,6 @@
           <h3 class="serv__titulo">${esc(s.titulo)}</h3>
           <p class="serv__desc">${esc(s.desc)}</p>
         </div>
-        <ul class="tags" aria-label="Entregas">${s.tags.map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>
         <span class="serv__seta" aria-hidden="true">${ICONES.seta}</span>
       </a>
     </li>`,
