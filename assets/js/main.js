@@ -450,6 +450,28 @@
     passo();
   }
 
+  /* ---------- Contador: dígitos do topo giram até o valor ---------- */
+  function iniciarContadores() {
+    if (REDUZ_MOVIMENTO) return;
+    const colunas = [];
+    $$(".hero__provas b").forEach((b) => {
+      if (!/\d/.test(b.textContent)) return;
+      b.setAttribute("aria-label", b.textContent);
+      b.innerHTML = [...b.textContent].map((c) => {
+        if (!/\d/.test(c)) return c === " " ? "&nbsp;" : c;
+        const voltas = 2;
+        const pilha = Array.from({ length: voltas * 10 + Number(c) + 1 }, (_, k) => `<i>${k % 10}</i>`).join("");
+        colunas.push({ alvo: voltas * 10 + Number(c) });
+        return `<span class="odo" aria-hidden="true"><span>${pilha}</span></span>`;
+      }).join("");
+    });
+    const els = $$(".hero__provas .odo > span");
+    setTimeout(() => els.forEach((el, i) => {
+      el.style.transitionDelay = `${i * 140}ms`;
+      el.style.transform = `translateY(${-colunas[i].alvo * 1.1}em)`;
+    }), 2600);
+  }
+
   iniciarIntro();
   iniciarTimecode();
   iniciarVideoHero();
@@ -463,4 +485,5 @@
   iniciarFormulario();
   iniciarCursor();
   iniciarMural();
+  iniciarContadores();
 })();

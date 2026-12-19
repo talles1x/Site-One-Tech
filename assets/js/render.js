@@ -153,16 +153,13 @@
 
   /* ---------- Marcas atendidas (opcional) ---------- */
   if (typeof CLIENTES !== "undefined" && CLIENTES.length) {
-    const marca = (c) => `<li class="cliente">${
+    $("#lista-clientes").innerHTML = CLIENTES.map(
+      (c, i) => `<li class="cliente" style="--n:${i}">${
         c.logo
-          ? `<img class="cliente__logo" src="${urlSegura(c.logo)}" alt="" width="72" height="72" loading="lazy">`
+          ? `<img class="cliente__logo" src="${urlSegura(c.logo)}" alt="" width="120" height="120" loading="lazy">`
           : `<span class="cliente__logo cliente__logo--txt" aria-hidden="true">${esc(c.nome.trim()[0])}</span>`
-      }<span class="cliente__nome">${esc(c.nome)}</span><i aria-hidden="true">✦</i></li>`;
-    // repete até encher a faixa e duplica para o loop não ter emenda
-    let base = CLIENTES;
-    while (base.length < 8) base = base.concat(CLIENTES);
-    const metade = base.map(marca).join("");
-    $("#lista-clientes").innerHTML = metade + metade.replace(/<li class="cliente">/g, '<li class="cliente" aria-hidden="true">');
+      }<span class="cliente__nome">${esc(c.nome)}</span></li>`,
+    ).join("");
     $("#clientes").hidden = false;
   }
 

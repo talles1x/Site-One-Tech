@@ -172,12 +172,15 @@ const TRABALHOS = [
    Ex.: { src: "assets/img/minha-foto", alt: "Descrição da foto", w: 1080, h: 1350 }
    (coloque o arquivo .jpg e, se quiser, a versão .webp com o mesmo nome) */
 const GALERIA = [
+  { src: "assets/img/foto-tres-irmas", alt: "Supermercado Três Irmãs", w: 1080, h: 1620 },
   { src: "assets/img/drone-capa", alt: "Imagem aérea com drone", w: 1280, h: 720 },
+  { src: "assets/img/foto-milkshake", alt: "Fotografia de produto", w: 1080, h: 1620 },
+  { src: "assets/img/foto-evento-rosa", alt: "Cobertura de evento", w: 1600, h: 1066 },
+  { src: "assets/img/foto-odonto", alt: "Odontopediatria", w: 1080, h: 1620 },
   { src: "assets/img/supernet-natal", alt: "Sorteio de Natal · Supernet", w: 720, h: 1280 },
+  { src: "assets/img/foto-ensaio", alt: "Ensaio fotográfico", w: 1080, h: 1620 },
   { src: "assets/img/gincana", alt: "Gincana · Supernet", w: 1080, h: 1350 },
-  { src: "assets/img/primefit", alt: "Prime Fit Academias", w: 1080, h: 1350 },
-  { src: "assets/img/supernet-bm", alt: "Supernet", w: 1080, h: 1350 },
-  { src: "assets/img/tres-irmas", alt: "Três Irmãs Supermercado", w: 1080, h: 1350 },
+  { src: "assets/img/foto-festa", alt: "Festa infantil", w: 1080, h: 1620 },
 ];
 
 /* Depoimentos ----------------------------------------------

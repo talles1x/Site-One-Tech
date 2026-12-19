@@ -1642,72 +1642,59 @@
 }
 
 /* =========================================================
-   MARCAS ATENDIDAS · faixa infinita de logos
+   MARCAS ATENDIDAS · logos surgem em sequência do desfoque
    ========================================================= */
 .clientes {
   margin-top: clamp(64px, 9vw, 120px);
 }
 
-.clientes__faixa {
-  margin-inline: calc(50% - 50vw);
-  padding-block: 26px;
-  border-block: 1px solid var(--line);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-
-.clientes__trilho {
-  display: flex;
-  width: max-content;
-  animation: clientes-faixa 38s linear infinite;
-}
-
-.clientes__faixa:hover .clientes__trilho {
-  animation-play-state: paused;
-}
-
-@keyframes clientes-faixa {
-  to { transform: translateX(-50%); }
+.clientes__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: clamp(16px, 2.4vw, 34px);
+  align-items: start;
 }
 
 .cliente {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-right: 44px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: clamp(16px, 2.2vw, 30px) 8px;
+  text-align: center;
   font-family: var(--f-disp);
-  font-size: clamp(26px, 3vw, 44px);
-  line-height: 1;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.05;
   text-transform: uppercase;
-  white-space: nowrap;
   color: var(--txt-2);
-  transition: color var(--t-rapido);
+  opacity: 0;
+  transform: translateY(40%) scale(0.92);
+  filter: blur(14px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), color var(--t-rapido);
+  transition-delay: calc(var(--n) * 110ms + 150ms);
 }
 
-.cliente i {
-  font-style: normal;
-  font-size: 0.5em;
-  color: var(--red);
-  margin-left: 26px;
+.clientes__grade.on .cliente {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 .cliente__logo {
-  width: clamp(48px, 4.4vw, 72px);
-  height: clamp(48px, 4.4vw, 72px);
-  border-radius: 50%;
+  width: clamp(88px, 9vw, 128px);
+  height: clamp(88px, 9vw, 128px);
+  border-radius: 26%;
   object-fit: cover;
-  flex: none;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line);
   filter: grayscale(1);
-  opacity: 0.8;
-  transition: filter var(--t-rapido), opacity var(--t-rapido), transform var(--t-rapido) var(--ease);
+  transition: filter 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
 .cliente__logo--txt {
   display: grid;
   place-items: center;
-  border: 1px solid var(--line-2);
-  font-size: 0.7em;
+  font-size: 2em;
+  background: var(--card);
 }
 
 .cliente:hover {
@@ -1716,12 +1703,42 @@
 
 .cliente:hover .cliente__logo {
   filter: none;
-  opacity: 1;
-  transform: scale(1.12) rotate(-6deg);
+  transform: translateY(-6px) scale(1.04);
+}
+
+@media (max-width: 520px) {
+  .clientes__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clientes__trilho { animation: none; flex-wrap: wrap; width: auto; }
+  .cliente { opacity: 1; transform: none; filter: none; }
+}
+
+/* =========================================================
+   CONTADOR (números do topo giram como odômetro)
+   ========================================================= */
+.odo {
+  display: inline-block;
+  height: 1.1em;
+  line-height: 1.1em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.hero__provas b {
+  line-height: 1.1em;
+}
+
+.odo > span {
+  display: block;
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.odo > span > i {
+  display: block;
+  font-style: normal;
 }
 
 /* =========================================================
