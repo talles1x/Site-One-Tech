@@ -151,6 +151,28 @@
     $("#depoimentos").hidden = false;
   }
 
+  /* ---------- Marcas atendidas (opcional) ---------- */
+  if (typeof CLIENTES !== "undefined" && CLIENTES.length) {
+    $("#lista-clientes").innerHTML = CLIENTES.map(
+      (c, i) => `<li class="cliente rv${i % 4 ? " d" + (i % 4) : ""}"><span class="mono">${pad2(i + 1)}</span>${esc(c)}</li>`,
+    ).join("");
+    $("#clientes").hidden = false;
+  }
+
+  /* ---------- FAQ (opcional) ---------- */
+  if (typeof FAQ !== "undefined" && FAQ.length) {
+    $("#lista-faq").innerHTML = FAQ.map(
+      (f, i) => `
+      <details class="faq__item rv"${i === 0 ? " open" : ""}>
+        <summary data-cursor="link"><span class="mono">${pad2(i + 1)}</span><span class="faq__p">${esc(f.p)}</span><i aria-hidden="true"></i></summary>
+        <p>${esc(f.r)}</p>
+      </details>`,
+    ).join("");
+  } else {
+    $("#faq").remove();
+    $$('a[href="#faq"]').forEach((a) => a.remove());
+  }
+
   /* ---------- Chips do formulário ---------- */
   // value = índice em OPCOES_FORM (usado pelo main.js para a dica e a frase de cada serviço)
   $("#chips-servicos").innerHTML = OPCOES_FORM.map(

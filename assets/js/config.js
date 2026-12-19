@@ -158,3 +158,32 @@ const GALERIA = [];
    Apenas depoimentos reais, com autorização do cliente. Vazio = a seção não aparece.
    Ex.: { texto: "...", nome: "Fulana", empresa: "Empresa · cargo", foto: "" } */
 const DEPOIMENTOS = [];
+
+/* Marcas atendidas ----------------------------------------
+   Só clientes reais. Vazio = a faixa não aparece. */
+const CLIENTES = ["Supernet", "Prime Fit Academias", "Baby Piscinas", "Três Irmãs Supermercado"];
+
+/* Perguntas frequentes -------------------------------------
+   Revise as respostas para refletirem como a One Tech trabalha. Vazio = a seção não aparece. */
+const FAQ = [
+  {
+    p: "Quanto custa um projeto?",
+    r: "Cada projeto é orçado sob medida, conforme o que precisa ser gravado, editado e entregue. Conte a ideia no WhatsApp e a gente manda uma proposta com valores e entregas antes de começar.",
+  },
+  {
+    p: "Qual é o prazo de entrega?",
+    r: "Depende do tipo de projeto: um Reels é bem diferente de um vídeo institucional ou de um site. O prazo fica definido na proposta, antes de qualquer gravação.",
+  },
+  {
+    p: "Vocês só fazem vídeo?",
+    r: "Não. Além do audiovisual, fazemos fotografia, imagens com drone, design, sites e gestão de redes. Dá para contratar um serviço só ou juntar tudo com a mesma equipe.",
+  },
+  {
+    p: "Preciso chegar com roteiro ou ideia pronta?",
+    r: "Não. O roteiro faz parte do nosso processo: a gente entende seu objetivo e planeja as cenas antes de ligar a câmera.",
+  },
+  {
+    p: "Vocês atendem fora da cidade?",
+    r: "Fale com a gente. Avaliamos cada caso e, se der certo, o deslocamento entra na proposta.",
+  },
+];

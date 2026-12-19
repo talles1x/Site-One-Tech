@@ -106,6 +106,7 @@
         <a class="link-sub" href="#trabalhos">Trabalhos</a>
         <a class="link-sub" href="#sobre">Sobre</a>
         <a class="link-sub" href="#processo">Processo</a>
+        <a class="link-sub" href="#faq">FAQ</a>
         <a class="link-sub" href="#contato">Contato</a>
       </nav>
       <div class="nav__acoes">
@@ -124,7 +125,8 @@
       <a href="#trabalhos"><span class="mono">02</span>Trabalhos</a>
       <a href="#sobre"><span class="mono">03</span>Sobre</a>
       <a href="#processo"><span class="mono">04</span>Processo</a>
-      <a href="#contato"><span class="mono">05</span>Contato</a>
+      <a href="#faq"><span class="mono">05</span>FAQ</a>
+      <a href="#contato"><span class="mono">06</span>Contato</a>
     </nav>
     <div class="gaveta__rodape">
       <a class="btn btn--red btn--full" data-wpp="Oi! Vim pelo site e quero um orçamento.">Pedir orçamento no WhatsApp</a>
@@ -142,6 +144,9 @@
         <div class="hero__texto">
           <p class="kicker mono entra e1"><span class="dot pisca" aria-hidden="true"></span>Agenda aberta<span
               id="cidade"></span></p>
+          <ul class="hero__tags mono entra e1" aria-label="Frentes">
+            <li>Audiovisual</li><li>Fotografia</li><li>Drone</li><li>Social</li><li>Web</li>
+          </ul>
           <h1 class="hero__titulo" id="hero-titulo">
             <span class="linha"><span>Imagens que</span></span>
             <span class="linha"><span class="contorno">fazem sua marca</span></span>
@@ -238,6 +243,12 @@
             <span class="lbl"><span data-t="Conversar sobre meu projeto">Conversar sobre meu projeto</span></span>
           </a>
         </aside>
+
+        <!-- Marcas atendidas (lista em CLIENTES, no config.js) -->
+        <div class="clientes" id="clientes" hidden>
+          <p class="rotulo mono rv">Marcas que já confiaram na gente</p>
+          <ul class="clientes__grade" id="lista-clientes"></ul>
+        </div>
       </div>
     </section>
 
@@ -356,11 +367,24 @@
       </div>
     </section>
 
+    <!-- ===================== FAQ (perguntas em FAQ, no config.js) ===================== -->
+    <section class="secao secao--sem-topo" id="faq" aria-labelledby="faq-titulo">
+      <div class="wrap faq__grid">
+        <header>
+          <p class="rotulo mono rv"><b>05</b>Perguntas frequentes</p>
+          <h2 class="h2" id="faq-titulo"><span class="mask"><span>Sem letra</span></span><span
+              class="mask"><span>miúda<span class="red">.</span></span></span></h2>
+          <p class="cab__txt rv d1">Ficou alguma dúvida? Manda no WhatsApp que a gente responde rapidinho.</p>
+        </header>
+        <div class="faq" id="lista-faq"></div>
+      </div>
+    </section>
+
     <!-- ===================== CONTATO ===================== -->
     <section class="contato" id="contato" aria-labelledby="contato-titulo">
       <div class="wrap contato__grid">
         <div class="contato__chamada">
-          <p class="rotulo mono rv"><b>05</b>Contato</p>
+          <p class="rotulo mono rv"><b>06</b>Contato</p>
           <h2 class="h2 contato__h2" id="contato-titulo"><span class="mask"><span>Vamos</span></span><span
               class="mask"><span>gravar<span class="red">?</span></span></span></h2>
           <p class="contato__txt rv d1">Conte sua ideia em poucos passos. A mensagem já chega pronta no nosso WhatsApp
@@ -400,6 +424,20 @@
           </button>
           <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
         </form>
+      </div>
+    </section>
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="cta-final" aria-labelledby="cta-final-titulo">
+      <div class="wrap">
+        <p class="mono cta-final__rec rv"><span class="dot pisca" aria-hidden="true"></span>REC · Próxima cena</p>
+        <h2 class="cta-final__titulo" id="cta-final-titulo"><span class="mask"><span>Sua marca</span></span><span
+            class="mask"><span><span class="contorno">pede</span> o play<span class="red">.</span></span></span></h2>
+        <div class="cta-final__acoes rv d1">
+          <a class="btn btn--red" data-wpp="Oi! Vim pelo site e quero começar um projeto.">
+            <span class="lbl"><span data-t="Começar um projeto">Começar um projeto</span></span>
+          </a>
+          <a class="btn btn--ghost" data-ig><span class="lbl"><span data-t="Ver o Instagram">Ver o Instagram</span></span></a>
+        </div>
       </div>
     </section>
   </main>
