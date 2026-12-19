@@ -215,7 +215,7 @@ const FAQ = [
   },
   {
     p: "Preciso chegar com roteiro ou ideia pronta?",
-    r: "Não. O roteiro faz parte do nosso processo: a gente entende seu objetivo e planeja as cenas antes de ligar a câmera.",
+    r: "Não. A gente entende seu objetivo e planeja o roteiro e as cenas com você antes de ligar a câmera.",
   },
   {
     p: "Vocês atendem fora da cidade?",
