@@ -128,7 +128,7 @@
     $("#filme").innerHTML = GALERIA.map(
       (g, i) => `
       <figure class="foto">
-        <button type="button" class="revela" data-cursor="ver" data-lightbox="img" data-src="${urlSegura(g.src + ".jpg")}" data-leg="${esc(g.alt)}"
+        <button type="button" data-cursor="ver" data-lightbox="img" data-src="${urlSegura(g.src + ".jpg")}" data-leg="${esc(g.alt)}"
           aria-label="Ampliar: ${esc(g.alt)}">${picture({ src: g.src, alt: g.alt, w: g.w, h: g.h })}</button>
         <figcaption class="mono"><span>${pad2(i + 1)}A</span><span>${esc(g.alt)}</span></figcaption>
       </figure>`,

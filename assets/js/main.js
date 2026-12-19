@@ -423,24 +423,26 @@
   }
 
   /* ---------- Inicialização ---------- */
-  /* ---------- Mural: nome gigante descendo sobre as fotos ---------- */
+  /* ---------- Mural: o mosaico sobe e o nome atravessa a tela ----------
+     A área fica presa (sticky) enquanto a rolagem percorre o .mural.
+     p vai de 0 a 1 nesse trecho: as fotos sobem o quanto sobram além da tela
+     e o nome nasce acima da borda, cruza o centro e sai por baixo. */
   function iniciarMural() {
-    const sec = $("#galeria"), nome = $("#mural-nome");
-    if (!sec || sec.hidden || !nome) return;
-    nome.innerHTML = [...nome.textContent].map((c) => `<span>${c === " " ? "&nbsp;" : c}</span>`).join("");
-    if (REDUZ_MOVIMENTO) return;
-    const letras = [...nome.children];
+    const mural = $("#galeria"), painel = $(".mural__painel"), grade = $("#filme"), nome = $("#mural-nome");
+    if (!mural || mural.hidden || !painel || REDUZ_MOVIMENTO) return;
     let pedido = false;
     const passo = () => {
       pedido = false;
-      const r = sec.getBoundingClientRect(), vh = innerHeight;
-      const a = Math.min(1, Math.max(0, (vh - r.top) / (vh * 1.15)));
-      letras.forEach((l, i) => {
-        const k = Math.min(1, Math.max(0, (a - i * 0.045) / 0.55));
-        const e = 1 - Math.pow(1 - k, 3);
-        l.style.transform = `translate3d(0, ${(1 - e) * -75}vh, 0)`;
-        l.style.opacity = Math.min(1, k * 1.6);
-      });
+      const r = mural.getBoundingClientRect();
+      const tela = painel.clientHeight;
+      if (r.bottom < 0 || r.top > tela) return;
+      const curso = mural.offsetHeight - tela;
+      if (curso <= 0) return;
+      const p = Math.min(1, Math.max(0, -r.top / curso));
+      const sobra = Math.max(0, grade.offsetHeight - tela);
+      grade.style.transform = `translate3d(0, ${(-p * sobra).toFixed(1)}px, 0)`;
+      const meia = tela / 2 + nome.offsetHeight / 2 + 10;
+      nome.style.transform = `translate3d(0, ${(-meia + p * 2 * meia).toFixed(1)}px, 0)`;
     };
     const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(passo); } };
     addEventListener("scroll", pedir, { passive: true });
