@@ -1700,7 +1700,6 @@
   border-radius: 26%;
   object-fit: cover;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line);
-  filter: grayscale(1);
   transition: filter 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
@@ -1716,7 +1715,6 @@
 }
 
 .cliente:hover .cliente__logo {
-  filter: none;
   transform: translateY(-6px) scale(1.04);
 }
 
