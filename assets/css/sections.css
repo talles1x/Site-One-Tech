@@ -782,8 +782,9 @@
   text-transform: uppercase;
 }
 
-/* tablet e celular: imagem em cima, texto embaixo (sem texto sobre texto da imagem) */
-@media (max-width: 980px) {
+/* tablet, notebook pequeno e celular: imagem em cima, texto embaixo (sem texto sobre texto da imagem).
+   Até 1200px: abaixo disso os cards estreitos do grid de 12 colunas não cabem o texto e ele vazava para cima */
+@media (max-width: 1200px) {
   .trabalhos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
