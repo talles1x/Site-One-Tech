@@ -1,12 +1,34 @@
 # One Tech Films · Site
 
-Site da One Tech Films, produtora audiovisual e agência criativa. Feito para o link da bio do Instagram e para crescer em buscas orgânicas.
+<p align="center"><img src="assets/readme/capa.jpg" alt="Capa do case do site da One Tech Films" width="520"></p>
 
-HTML, CSS e JavaScript puros: **sem build e sem dependências**.
+Site da **One Tech Films**, produtora audiovisual e agência criativa. Imagem em primeiro lugar, animações guiadas pelo scroll e leve no celular, feito para o link da bio do Instagram e para buscas orgânicas.
 
-🔗 **No ar:** https://site-one-tech.vercel.app/
+HTML, CSS e JavaScript puros: **sem build, sem framework e sem dependências** (≈39 KB de código comprimido, sem contar imagens e vídeo).
 
-Espelho no GitHub Pages: https://talles1x.github.io/Site-One-Tech/
+| | |
+| --- | --- |
+| 🔗 **No ar (Vercel)** | https://site-one-tech.vercel.app/ |
+| 🪞 **Espelho (GitHub Pages)** | https://talles1x.github.io/Site-One-Tech/ |
+
+## Destaques
+
+| Interação | Como funciona |
+| --- | --- |
+| **Abertura com queima** | Fragment shader em WebGL (GLSL, ruído fBm) que queima a tela e revela o site. Sem WebGL, vira um fade em CSS. |
+| **Mural com o nome atravessando** | Área presa com `position: sticky`; as fotos sobem e o nome cruza a tela, tudo guiado pelo progresso da rolagem. |
+| **Foto que ganha cor** | A imagem sai do zoom e passa do P&B ao colorido; o título surge em 40 fatias com `clip-path`. |
+| **Marcas que surgem** | Logos saem do desfoque um a um, disparados por `IntersectionObserver`. |
+| **Showreel que se afasta** | Grade 3×3 de 300vw × 300vh com `transform: scale()`; o vídeo só toca quando está na tela. |
+| **Mais trabalhos sob demanda** | Quatro destaques na página e o restante num modal acessível (foco, Esc, clique fora). |
+
+<p align="center">
+  <img src="assets/readme/queima.jpg" alt="Abertura com queima" width="260">
+  <img src="assets/readme/mural.jpg" alt="Mural com o nome atravessando" width="260">
+  <img src="assets/readme/showreel.jpg" alt="Showreel que se afasta" width="260">
+</p>
+
+Todas as animações usam eventos de scroll passivos, `requestAnimationFrame` e só `transform`/`opacity`, e desligam com `prefers-reduced-motion`.
 
 ## Rodar localmente
 
@@ -18,19 +40,23 @@ npx serve .            # ou: python -m http.server 8000
 
 ## Publicar
 
-O site é publicado pela **Vercel** em https://site-one-tech.vercel.app/, ligada a este repositório: qualquer `git push` na `main` gera um novo deploy automaticamente, em poucos segundos. Não há build: a Vercel serve os arquivos como estão.
+- **Vercel:** ligada a este repositório. Todo `git push` na `main` gera um deploy em segundos em https://site-one-tech.vercel.app/. Não há build: os arquivos são servidos como estão.
+- **GitHub Pages:** publica a `main` (raiz) em https://talles1x.github.io/Site-One-Tech/. O arquivo `.nojekyll` faz o Pages servir os arquivos sem processar com Jekyll.
 
-O GitHub Pages também publica a `main` em https://talles1x.github.io/Site-One-Tech/.
+> Os commits precisam sair com um e-mail ligado à conta do GitHub (ex.: `git config user.email`), senão a Vercel bloqueia o deploy.
 
 ## Seções da página
 
-1. **Topo:** chamada principal, visor de câmera com vídeo e provas reais (views, frentes de serviço).
-2. **Serviços:** 6 frentes, cada uma abre o WhatsApp com mensagem própria.
-3. **Trabalhos:** os 4 primeiros projetos em destaque na grade e os demais no carrossel "Mais trabalhos", com botões "Quero um projeto assim" (WhatsApp) e "Ver no Instagram".
-4. **Sobre:** manifesto, quem somos, história (se preenchida) e diferenciais.
-5. **Galeria** e **Depoimentos:** aparecem só quando houver conteúdo real.
-6. **Processo:** etapas do roteiro à postagem.
-7. **Contato:** formulário que monta a mensagem e abre o WhatsApp, com dicas por serviço marcado.
+1. **Abertura:** a camada que queima e revela o site (WebGL).
+2. **Topo:** título, texto curto, botões e o visor de câmera com o vídeo de drone.
+3. **Mural de fotos:** o mosaico sobe e o nome ONE TECH atravessa a tela.
+4. **Serviços:** frentes de trabalho, cada uma abre o WhatsApp com mensagem própria.
+5. **Trabalhos:** 4 destaques na grade e o botão "Ver mais trabalhos", que abre os demais numa caixa.
+6. **Quem grava é quem entrega:** foto que sai do zoom e ganha cor, com a frase em fatias.
+7. **Marcas:** logos dos clientes surgindo do desfoque.
+8. **Showreel:** vídeo em tela cheia que se afasta até virar uma grade 3×3.
+9. **Sobre**, **FAQ** e **Contato:** formulário que monta a mensagem e abre o WhatsApp.
+10. **Fechamento:** "Sua marca pede o play."
 
 ## Estrutura
 
@@ -68,10 +94,12 @@ Quase tudo fica em **`assets/js/config.js`**:
 | `CONFIG.instagram` | @ sem o arroba |
 | `CONFIG.email` / `CONFIG.cidade` | vazio = não aparece |
 | `CONFIG.historia` | parágrafos de "Como tudo começou" (vazio = não aparece) |
-| `SERVICOS` | título, descrição, entregas; `msg` (WhatsApp ao tocar no serviço), `dica` (aparece no formulário ao marcar o serviço) e `frase` (entra na mensagem gerada pelo formulário) |
+| `SERVICOS` | título, descrição; `msg` (WhatsApp ao tocar no serviço), `dica` (aparece no formulário ao marcar o serviço) e `frase` (entra na mensagem gerada pelo formulário) |
 | `SERVICO_INDECISO` | a opção "Ainda não sei" do formulário, com `dica` e `frase` próprias |
-| `TRABALHOS` | portfólio: os 4 primeiros vão para a grade e do 5º em diante para o carrossel; `msg` = mensagem do botão "Quero um projeto assim"; `instagram` = link do post (botão "Ver no Instagram"); `destaque` só com números comprovados |
-| `GALERIA` | fotos extras (vazia = seção oculta) |
+| `TRABALHOS` | portfólio: os 4 primeiros vão para a grade e do 5º em diante para a caixa "Ver mais trabalhos"; `msg` = mensagem do botão "Quero um projeto assim"; `instagram` = link do post (botão "Ver no Instagram"); `destaque` só com números comprovados |
+| `GALERIA` | fotos do mural com o nome atravessando (9 fecham 3 linhas no desktop; vazia = seção oculta) |
+| `CLIENTES` | marcas atendidas, com `nome` e `logo` (vazio = seção oculta) |
+| `FAQ` | perguntas e respostas (`p`, `r`); vazio = seção oculta |
 | `DEPOIMENTOS` | só depoimentos reais e autorizados (vazio = seção oculta) |
 
 > **Regra do conteúdo:** só publique clientes, números e depoimentos reais.
